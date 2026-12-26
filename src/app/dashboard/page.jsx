@@ -9,7 +9,6 @@ import {
   Store,
   PlusCircle,
   ShoppingBag,
-  Crown,
   ShieldCheck,
   Users,
   Banknote,
@@ -137,13 +136,6 @@ const Dashboard = () => {
         icon: ShoppingBag,
         tint: "bg-paper-deep text-ink ring-line",
         description: "Accept or decline incoming buyer orders.",
-      },
-      {
-        name: "Subscription",
-        href: "/dashboard/vendor/subscription",
-        icon: Crown,
-        tint: "bg-accent-50 text-accent-600 ring-accent-100",
-        description: "View your plan and manage your seller subscription.",
       },
     ],
 

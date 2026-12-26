@@ -11,7 +11,6 @@ import {
   PlusCircle,
   Store,
   ShoppingBag,
-  Crown,
   ShieldCheck,
   Tag,
   Banknote,
@@ -166,11 +165,6 @@ const DashboardLayout = ({ children }) => {
         name: "Orders",
         href: "/dashboard/vendor/orders",
         icon: ShoppingBag,
-      },
-      {
-        name: "Subscription",
-        href: "/dashboard/vendor/subscription",
-        icon: Crown,
       },
     ],
 

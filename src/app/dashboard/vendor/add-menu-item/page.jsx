@@ -11,10 +11,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import toast, { Toaster } from "react-hot-toast";
-import { ArrowRight, ArrowLeft, Crown, Loader2, Tag } from "lucide-react";
+import { ArrowRight, ArrowLeft, Loader2, Tag } from "lucide-react";
 
 import { authClient } from "@/app/lib/auth-client";
-import { getSubscriptionStatus } from "@/app/lib/payment";
 import { MARKETPLACE_CATEGORIES } from "@/app/lib/categories";
 
 const SERVER_URL =
@@ -42,29 +41,6 @@ const AddMenuItemPage = () => {
 
   const [categories, setCategories] = useState([]);
   const [submitting, setSubmitting] = useState(false);
-
-  // ============ SUBSCRIPTION STATUS (Free plan max 3 active listings) ============
-  // Backend eo limit check kore (POST /menu-items), ekhane shudhu
-  // vendor ke age thekei janate banner dekhabe.
-  const [subscription, setSubscription] = useState(null);
-
-  useEffect(() => {
-    const fetchSubscription = async () => {
-      try {
-        const { data: tokenData, error: tokenError } = await authClient.token();
-
-        if (tokenError || !tokenData?.token) return;
-
-        const status = await getSubscriptionStatus(tokenData.token);
-        setSubscription(status);
-      } catch (err) {
-        // Plan status na peleo form kaj korbe — backend-i limit enforce kore
-        console.error("Subscription status error:", err);
-      }
-    };
-
-    fetchSubscription();
-  }, []);
 
   // ============ CATEGORY LIST FETCH (dropdown er jonno) ============
   useEffect(() => {
@@ -249,37 +225,6 @@ const AddMenuItemPage = () => {
           once approved.
         </p>
       </div>
-
-      {/* ============ FREE PLAN LIMIT BANNER ============ */}
-      {subscription && !subscription.premium && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E39A3B] bg-[#FFF9E8] p-5">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#E39A3B] text-[#15493A]">
-              <Crown className="h-5 w-5" />
-            </span>
-
-            <div>
-              <p className="text-sm font-bold text-[#14201C]">
-                Free plan — up to {subscription.activeItemLimit || 3} active
-                listings
-              </p>
-
-              <p className="mt-0.5 text-xs text-[#5C6B65]">
-                Upgrade to Premium for unlimited items, the Premium badge and
-                featured placement.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/dashboard/vendor/subscription"
-            className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#103A2F]"
-          >
-            Upgrade
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      )}
 
       {/* ============ FORM CARD ============ */}
       <div className="rounded-2xl border border-[#E3DCD0] bg-white p-6 shadow-sm sm:p-10">

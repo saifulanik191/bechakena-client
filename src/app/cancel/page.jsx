@@ -1,9 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, ShoppingCart, XCircle } from "lucide-react";
 
 // ============ PAYMENT CANCEL PAGE ============
 // Stripe checkout theke user "cancel" click korle ei page e ashe.
-// Ekhane kono charge hoy na — abar plan page theke start korte pare.
+// Ekhane kono charge hoy na â€” abar plan page theke start korte pare.
 const CancelPage = () => (
   <main className="flex min-h-[70vh] items-center justify-center bg-[#F7F4EE] px-4 py-12">
     <div className="w-full max-w-lg rounded-3xl border border-[#E3DCD0] bg-white p-8 text-center shadow-[0_24px_60px_rgba(36,36,36,0.10)]">
@@ -28,13 +28,13 @@ const CancelPage = () => (
 
       <div className="mt-6 rounded-xl border border-[#E3DCD0] bg-[#F7F4EE] px-4 py-3 text-left text-sm leading-6 text-[#5C6B65]">
         <span className="font-bold text-[#14201C]">Tip:</span> Premium is only
-        activated after our server confirms the payment with Stripe — a
+        activated after our server confirms the payment with Stripe â€” a
         cancelled checkout never activates it.
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <Link
-          href="/dashboard/vendor/subscription"
+          href="/dashboard/vendor"
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
         >
           Back to plans

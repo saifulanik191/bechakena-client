@@ -4,8 +4,6 @@
 // Seller overview page — stats are dynamic:
 // counts come from the seller's listings and buyer orders API:
 //   Total Listings / Active Listings / Pending Orders / Accepted Orders
-// "Current Plan" is also dynamic — from /payments/subscription-status
-// (Premium/Free + active listing limit).
 // ============================================================
 
 import { useEffect, useMemo, useState } from "react";
@@ -25,7 +23,6 @@ import {
 import StatCard from "../StatCard";
 import { StatusDonut, CountBars } from "../Charts";
 import { authClient } from "@/app/lib/auth-client";
-import { getSubscriptionStatus } from "@/app/lib/payment";
 import {
   isApprovedSeller,
   normalizeRole,
@@ -46,7 +43,6 @@ const VendorDashboard = () => {
   // ============ DYNAMIC DATA STATE ============
   const [items, setItems] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [plan, setPlan] = useState(null); // { premium, planLabel, activeItemLimit }
   const [loading, setLoading] = useState(true);
 
   // ============ LISTINGS + ORDERS + PLAN FETCH ============
@@ -61,8 +57,7 @@ const VendorDashboard = () => {
 
         const headers = { Authorization: `Bearer ${tokenData.token}` };
 
-        // Tinta request ekshathe — items, orders ar subscription status
-        const [itemsRes, ordersRes, planData] = await Promise.all([
+        const [itemsRes, ordersRes] = await Promise.all([
           fetch(`${SERVER_URL}/menu-items/vendor/${user.email}`, {
             headers,
             cache: "no-store",
@@ -71,7 +66,6 @@ const VendorDashboard = () => {
             headers,
             cache: "no-store",
           }),
-          getSubscriptionStatus(tokenData.token).catch(() => null),
         ]);
 
         const itemsData = await itemsRes.json();
@@ -79,7 +73,6 @@ const VendorDashboard = () => {
 
         setItems(itemsRes.ok && Array.isArray(itemsData) ? itemsData : []);
         setOrders(ordersRes.ok && Array.isArray(ordersData) ? ordersData : []);
-        setPlan(planData);
       } catch (err) {
         // Server off hole overview tobeo thik thakbe (shob 0 dekhabe)
         console.error("Vendor Overview Fetch Error:", err);
@@ -131,7 +124,7 @@ const VendorDashboard = () => {
           <p className="mt-2 max-w-2xl text-[#5C6B65]">
             {rejected
               ? "Your seller application was reviewed and not approved. You can update and re-apply from the application page."
-              : "Your application is waiting for admin approval. Listing tools, orders and subscription features unlock once you are approved."}
+              : "Your application is waiting for admin approval. Listing tools and orders unlock once you are approved."}
           </p>
         </div>
 
@@ -199,7 +192,7 @@ const VendorDashboard = () => {
         </h1>
 
         <p className="mt-2 max-w-2xl text-[#5C6B65]">
-          Keep track of your listings, incoming orders, and subscription plan.
+          Keep track of your listings and incoming orders.
         </p>
       </div>
 
@@ -231,17 +224,6 @@ const VendorDashboard = () => {
           value={loading ? "—" : stats.acceptedOrders}
           hint="Orders you have confirmed"
           tone="green"
-        />
-        <StatCard
-          icon={Crown}
-          label="Current Plan"
-          value={loading ? "—" : plan?.premium ? "Premium" : "Free"}
-          hint={
-            plan?.premium
-              ? "Unlimited active listings"
-              : "Max 3 active listings"
-          }
-          tone="dark"
         />
       </div>
 
@@ -345,65 +327,6 @@ const VendorDashboard = () => {
         </Link>
       </div>
 
-      {/* SUBSCRIPTION BANNER (Free plan er jonno — Premium hole hidden) */}
-      {!loading && !plan?.premium && (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E39A3B] bg-[#FFF9E8] p-6">
-          <div className="flex items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#E39A3B] text-[#15493A]">
-              <Crown className="h-6 w-6" />
-            </span>
-
-            <div>
-              <h3 className="font-bold text-[#14201C]">
-                Upgrade to Premium
-              </h3>
-
-              <p className="mt-1 text-sm text-[#5C6B65]">
-                Publish unlimited listings, get a Premium badge, and featured
-                placement on the homepage.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/dashboard/vendor/subscription"
-            className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
-          >
-            View Plans
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
-
-      {/* PREMIUM CONFIRMATION (Premium already active hole) */}
-      {!loading && plan?.premium && (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#B5D4C8] bg-[#E8F6EE] p-6">
-          <div className="flex items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#1D7A4C] text-white">
-              <Crown className="h-6 w-6" />
-            </span>
-
-            <div>
-              <h3 className="font-bold text-[#14201C]">
-                You&apos;re on Premium
-              </h3>
-
-              <p className="mt-1 text-sm text-[#5C6B65]">
-                Unlimited active listings, the Premium badge and featured
-                placement are unlocked.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/dashboard/vendor/subscription"
-            className="inline-flex items-center gap-2 rounded-full border border-[#1D7A4C] bg-white px-5 py-2.5 text-sm font-bold text-[#1D7A4C] transition hover:bg-[#E8F6EE]"
-          >
-            Manage plan
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
     </div>
   );
 };

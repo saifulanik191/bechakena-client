@@ -9,7 +9,6 @@ const SELLER_ONLY_PREFIXES = [
   "/dashboard/vendor/add-menu-item",
   "/dashboard/vendor/menu-items",
   "/dashboard/vendor/orders",
-  "/dashboard/vendor/subscription",
 ];
 
 const matchesPrefix = (pathname, prefix) =>

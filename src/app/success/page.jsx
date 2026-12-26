@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -61,7 +61,7 @@ export default async function SuccessPage({ searchParams }) {
         title="Missing payment session"
         actions={
           <Link
-            href="/dashboard/vendor/subscription"
+            href="/dashboard/vendor"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             Back to plans
@@ -96,7 +96,7 @@ export default async function SuccessPage({ searchParams }) {
         title="Payment session not found"
         actions={
           <Link
-            href="/dashboard/vendor/subscription"
+            href="/dashboard/vendor"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             Back to plans
@@ -110,7 +110,7 @@ export default async function SuccessPage({ searchParams }) {
   }
 
   // ============ 2. BACKEND E PAYMENT VERIFY (Step 15) ============
-  // Frontend er redirect ke trust kora hoy na — backend Stripe diye
+  // Frontend er redirect ke trust kora hoy na â€” backend Stripe diye
   // abar verify kore, transaction save kore ar premium on kore.
   let verification = { ok: false, verified: false, message: "" };
 
@@ -128,12 +128,12 @@ export default async function SuccessPage({ searchParams }) {
   // ============ STEP 9: PAYMENT INFORMATION ============
   const status = session.status; // complete / open / expired
   const customerEmail =
-    session.customer_details?.email || session.customer_email || "—";
+    session.customer_details?.email || session.customer_email || "â€”";
   const metadata = session.metadata || {};
   const paymentIntent =
     typeof session.payment_intent === "string"
       ? session.payment_intent
-      : session.payment_intent?.id || "—";
+      : session.payment_intent?.id || "â€”";
   const paymentStatus = session.payment_status; // paid / unpaid / no_payment_required
 
   const amount = (session.amount_total ?? 0) / 100;
@@ -153,7 +153,7 @@ export default async function SuccessPage({ searchParams }) {
         actions={
           <>
             <Link
-              href="/dashboard/vendor/subscription"
+              href="/dashboard/vendor"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               Try again
@@ -198,7 +198,7 @@ export default async function SuccessPage({ searchParams }) {
           <p className="mt-3 text-sm leading-6 text-[#5C6B65]">
             {verified
               ? "Your payment was confirmed by our server and saved to your account. Unlimited listings, the Premium badge and featured placement are unlocked."
-              : "Your payment went through. We are confirming it with Stripe right now — Premium activates automatically once confirmed."}
+              : "Your payment went through. We are confirming it with Stripe right now â€” Premium activates automatically once confirmed."}
           </p>
 
           {/* ============ VERIFY NOTICE ============ */}
@@ -213,7 +213,7 @@ export default async function SuccessPage({ searchParams }) {
             <span>
               {verified
                 ? verification.message ||
-                  "Verified server-side against Stripe — the frontend redirect alone was not trusted."
+                  "Verified server-side against Stripe â€” the frontend redirect alone was not trusted."
                 : verification.message ||
                   "Waiting for server-side confirmation (webhook or verify call)."}
             </span>
@@ -236,8 +236,8 @@ export default async function SuccessPage({ searchParams }) {
                 Object.keys(metadata).length
                   ? Object.entries(metadata)
                       .map(([key, value]) => `${key}: ${value}`)
-                      .join(" · ")
-                  : "—"
+                      .join(" Â· ")
+                  : "â€”"
               }
               mono
             />
@@ -263,7 +263,7 @@ export default async function SuccessPage({ searchParams }) {
           {/* ============ ACTIONS ============ */}
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/dashboard/vendor/subscription"
+              href="/dashboard/vendor"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               View my plan
