@@ -7,10 +7,8 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  ImagePlus,
   LoaderCircle,
   ShieldCheck,
-  Upload,
   X,
 } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
@@ -26,37 +24,8 @@ const SignUpPage = () => {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // ============ PROFILE IMAGE STATES ============
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState("");
-
-  // ============ IMAGE SELECTION ============
-  const handleImageChange = (e) => {
-    const file = e.target.files?.[0];
-
-    if (!file) return;
-
-    setErrorMessage("");
-
-    // Allowed image types
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-
-    if (!allowedTypes.includes(file.type)) {
-      setErrorMessage("Only JPG, PNG and WEBP images are allowed.");
-      e.target.value = "";
-      return;
-    }
-
-    // Maximum image size: 5MB
-    if (file.size > 5 * 1024 * 1024) {
-      setErrorMessage("Image size must be less than 5MB.");
-      e.target.value = "";
-      return;
-    }
-
-    setImageFile(file);
-    setImagePreview(URL.createObjectURL(file));
-  };
+  // ============ ROLE STATE ============
+  const [role, setRole] = useState("user");
 
   // ============ SIGNUP FUNCTION ============
   const handleSignUp = async (e) => {
@@ -70,10 +39,26 @@ const SignUpPage = () => {
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const password = form.password.value;
+    const image = form.imageUrl.value.trim();
 
     // Buy => role "user"; Sell => role "seller" (+ sellerStatus pending
     // enforced server-side). Never send an admin/arbitrary role.
-    const selectedRole = form.role.value === "seller" ? "seller" : "user";
+    const selectedRole = role === "seller" ? "seller" : "user";
+
+    if (image) {
+      try {
+        const parsed = new URL(image);
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+          throw new Error("Invalid protocol");
+        }
+      } catch {
+        setErrorMessage(
+          "Please enter a valid image URL starting with http:// or https://.",
+        );
+        setLoading(false);
+        return;
+      }
+    }
 
     // Password validation (mirrors server policy)
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,128}$/;
@@ -87,38 +72,13 @@ const SignUpPage = () => {
     }
 
     try {
-      // ============ UPLOAD IMAGE TO IMGBB ============
-      let uploadedImageUrl = "";
-
-      if (imageFile) {
-        const uploadFormData = new FormData();
-
-        uploadFormData.append("image", imageFile);
-
-        const uploadResponse = await fetch("/api/upload-image", {
-          method: "POST",
-          body: uploadFormData,
-        });
-
-        const uploadResult = await uploadResponse.json();
-
-        if (!uploadResponse.ok || !uploadResult.success) {
-          setErrorMessage(
-            uploadResult.message || "Profile image upload failed.",
-          );
-          return;
-        }
-
-        uploadedImageUrl = uploadResult.imageUrl;
-      }
-
       // ============ BETTER AUTH SIGNUP ============
       const { data, error } = await authClient.signUp.email({
         name,
         email,
         password,
         role: selectedRole,
-        image: uploadedImageUrl || undefined,
+        image: image || undefined,
       });
 
       if (error) {
@@ -277,57 +237,26 @@ const SignUpPage = () => {
               />
             </div>
 
-            {/* ============ PROFILE IMAGE UPLOAD ============ */}
+            {/* ============ PROFILE IMAGE URL ============ */}
             <div>
               <label
                 htmlFor="profileImage"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70"
               >
-                Profile picture
+                Profile image URL
                 <span className="ml-1 font-semibold normal-case tracking-normal text-subtle">
-                  (Optional)
+                  (optional)
                 </span>
               </label>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-paper/60 p-3">
-                {/* IMAGE PREVIEW */}
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-white">
-                  {imagePreview ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={imagePreview}
-                      alt="Profile Preview"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <ImagePlus aria-hidden="true" className="h-6 w-6 text-subtle" />
-                  )}
-                </div>
-
-                {/* UPLOAD INPUT */}
-                <div className="min-w-0 flex-1">
-                  <label
-                    htmlFor="profileImage"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-50 px-3.5 py-2 text-xs font-bold text-brand-800 ring-1 ring-brand-100 transition hover:bg-brand-100"
-                  >
-                    <Upload aria-hidden="true" className="h-4 w-4" />
-
-                    {imageFile ? "Change image" : "Upload image"}
-                  </label>
-
-                  <input
-                    id="profileImage"
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleImageChange}
-                    className="hidden"
-                  />
-
-                  <p className="mt-2 truncate text-[11px] text-subtle">
-                    {imageFile ? imageFile.name : "JPG, PNG or WEBP (Max 5MB)"}
-                  </p>
-                </div>
-              </div>
+              <input
+                id="profileImage"
+                type="url"
+                name="imageUrl"
+                placeholder="https://..."
+                autoComplete="url"
+                className="field"
+              />
             </div>
 
             {/* PASSWORD */}
@@ -368,30 +297,58 @@ const SignUpPage = () => {
             </div>
 
             {/* ROLE SELECTION */}
-            <div>
-              <label
-                htmlFor="role"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70"
-              >
+            <fieldset>
+              <legend className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">
                 I want to
-              </label>
+              </legend>
 
-              <select
-                id="role"
-                name="role"
-                defaultValue="user"
-                required
-                className="field cursor-pointer font-semibold"
-              >
-                <option value="user">Buy — looking for good finds</option>
+              <div className="grid grid-cols-2 gap-2.5">
+                {[
+                  { value: "user", title: "Buy", desc: "Find good deals" },
+                  { value: "seller", title: "Sell", desc: "List items to sell" },
+                ].map((option) => {
+                  const selected = role === option.value;
 
-                <option value="seller">Sell — listing items to sell</option>
-              </select>
+                  return (
+                    <label
+                      key={option.value}
+                      className={`relative flex cursor-pointer items-center gap-2.5 rounded-2xl border px-3.5 py-3 transition ${
+                        selected
+                          ? "border-brand-700 bg-brand-50 shadow-[0_0_0_2px_rgba(21,73,58,0.12)]"
+                          : "border-line bg-white hover:border-brand-300 hover:bg-paper/60"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="role"
+                        value={option.value}
+                        checked={selected}
+                        onChange={() => setRole(option.value)}
+                        className="h-4 w-4 shrink-0 accent-brand-700"
+                      />
+                      <span className="min-w-0">
+                        <span
+                          className={`block text-sm font-bold leading-5 ${
+                            selected ? "text-brand-900" : "text-ink"
+                          }`}
+                        >
+                          {option.title}
+                        </span>
+                        <span className="block truncate text-[11px] leading-4 text-subtle">
+                          {option.desc}
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
 
-              <p className="mt-1.5 text-[11px] leading-5 text-subtle">
-                Seller accounts are reviewed before listings go live.
+              <p className="mt-2 text-[11px] leading-5 text-subtle">
+                {role === "seller"
+                  ? "Seller accounts are reviewed before listings go live."
+                  : "Browse and buy from verified sellers."}
               </p>
-            </div>
+            </fieldset>
 
             {/* ERROR MESSAGE */}
             {errorMessage && (
@@ -412,9 +369,7 @@ const SignUpPage = () => {
               {loading ? (
                 <>
                   <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
-                  {imageFile
-                    ? "Uploading image & creating account..."
-                    : "Creating your account..."}
+                  Creating your account...
                 </>
               ) : (
                 <>

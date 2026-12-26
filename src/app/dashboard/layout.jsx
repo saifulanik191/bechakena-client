@@ -26,9 +26,7 @@ import SidebarContent from "./SidebarContent";
 import Logo from "../components/brand/Logo";
 import { authClient } from "../lib/auth-client";
 import {
-  ROLE_BADGE_STYLES,
   ROLE_HOME,
-  ROLE_LABELS,
   isApprovedSeller,
   normalizeRole,
   normalizeSellerStatus,
@@ -233,12 +231,6 @@ const DashboardLayout = ({ children }) => {
         ]
       : navItems[userRole] || [];
 
-  // ============ ROLE LABEL ============
-  const formattedRole = ROLE_LABELS[userRole] || "Buyer";
-
-  // ============ ROLE BADGE STYLE (matches Navbar) ============
-  const roleBadgeStyle = ROLE_BADGE_STYLES[userRole] || ROLE_BADGE_STYLES.user;
-
   // ============ LOGOUT FUNCTION ============
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -307,9 +299,6 @@ const DashboardLayout = ({ children }) => {
             <SidebarContent
               pathname={pathname}
               currentNavItems={currentNavItems}
-              user={user}
-              formattedRole={formattedRole}
-              roleBadgeStyle={roleBadgeStyle}
               setMobileOpen={setMobileOpen}
               handleLogout={handleLogout}
               loggingOut={loggingOut}
@@ -329,9 +318,6 @@ const DashboardLayout = ({ children }) => {
                 <SidebarContent
                   pathname={pathname}
                   currentNavItems={currentNavItems}
-                  user={user}
-                  formattedRole={formattedRole}
-                  roleBadgeStyle={roleBadgeStyle}
                   setMobileOpen={setMobileOpen}
                   handleLogout={handleLogout}
                   loggingOut={loggingOut}
