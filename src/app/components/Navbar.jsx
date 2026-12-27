@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -39,7 +39,7 @@ import Logo from "./brand/Logo";
 import ProfileSettingsModal from "./ProfileSettingsModal";
 
 // ============================================================
-// BECHAKENA.COM — SITE NAVBAR
+// BECHAKENA.COM â€” SITE NAVBAR
 // Desktop / tablet: logo + search + auth, with a secondary link row.
 // Mobile: hamburger drawer + profile menu, with a compact search row.
 // ============================================================
@@ -70,7 +70,7 @@ function SearchForm({ id, value, onChange, onSubmit, className = "" }) {
         name="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Search cameras, furniture, bikes…"
+        placeholder="Search cameras, furniture, bikesâ€¦"
         autoComplete="off"
         className="h-11 w-full rounded-full border border-line bg-white pl-10 pr-[52px] text-sm text-ink shadow-[0_1px_0_rgba(20,32,28,0.02)] outline-none transition placeholder:text-subtle hover:border-brand-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 sm:pr-[96px]"
       />
@@ -116,7 +116,7 @@ const Navbar = () => {
 
   // ============ MY ORDERS LINK ============
   const ordersLink =
-    userRole === "seller" ? "/dashboard/vendor/orders" : "/dashboard/user/orders";
+    userRole === "seller" ? "/dashboard/seller/sales" : "/dashboard/user/orders";
 
   // ============ SELLER CHECK ============
   // Legacy "vendor" accounts without sellerStatus remain approved sellers;
@@ -132,7 +132,7 @@ const Navbar = () => {
           ? [
               {
                 name: "My Listings",
-                href: "/dashboard/vendor/menu-items",
+                href: "/dashboard/seller/listings",
                 icon: PackageOpen,
               },
             ]
@@ -273,7 +273,7 @@ const Navbar = () => {
           {/* LOGO */}
           <Link
             href="/"
-            aria-label="BechaKena.com — home"
+            aria-label="BechaKena.com â€” home"
             className="shrink-0 rounded-xl"
           >
             <Logo size="sm" />
@@ -531,7 +531,7 @@ const Navbar = () => {
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <Link
                 href="/"
-                aria-label="BechaKena.com — home"
+                aria-label="BechaKena.com â€” home"
                 onClick={() => setIsOpen(false)}
               >
                 <Logo size="sm" />
@@ -705,14 +705,14 @@ const Navbar = () => {
                   </Link>
 
                   <p className="pt-1 text-center text-xs leading-5 text-muted">
-                    Join the community — buy smart, sell easy.
+                    Join the community â€” buy smart, sell easy.
                   </p>
                 </div>
               )}
             </div>
 
             <div className="border-t border-line px-5 py-3 text-xs text-muted">
-              BechaKena.com — buy &amp; sell new and used.
+              BechaKena.com â€” buy &amp; sell new and used.
             </div>
           </div>
         </div>,

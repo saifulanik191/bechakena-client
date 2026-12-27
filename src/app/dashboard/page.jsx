@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -45,7 +45,7 @@ const Dashboard = () => {
       title: "Welcome, Seller!",
       description:
         "Manage your listings, handle buyer orders and grow your seller presence.",
-      action: { name: "Seller Dashboard", href: "/dashboard/vendor" },
+      action: { name: "Seller Dashboard", href: "/dashboard/seller" },
     },
 
     admin: {
@@ -94,7 +94,7 @@ const Dashboard = () => {
       },
       {
         name: "Browse Listings",
-        href: "/dashboard/user/menu",
+        href: "/dashboard/user/browse",
         icon: LayoutGrid,
         tint: "bg-brand-50 text-brand-700 ring-brand-100",
         description: "Explore new and used finds and place a new order.",
@@ -118,21 +118,21 @@ const Dashboard = () => {
     seller: [
       {
         name: "Add Listing",
-        href: "/dashboard/vendor/add-menu-item",
+        href: "/dashboard/seller/listings/create",
         icon: PlusCircle,
         tint: "bg-brand-50 text-brand-700 ring-brand-100",
         description: "Publish a new item to your seller listings.",
       },
       {
         name: "My Listings",
-        href: "/dashboard/vendor/menu-items",
+        href: "/dashboard/seller/listings",
         icon: Tag,
         tint: "bg-brand-50 text-brand-700 ring-brand-100",
         description: "Update, remove and manage your listing availability.",
       },
       {
         name: "Orders",
-        href: "/dashboard/vendor/orders",
+        href: "/dashboard/seller/sales",
         icon: ShoppingBag,
         tint: "bg-paper-deep text-ink ring-line",
         description: "Accept or decline incoming buyer orders.",
@@ -149,7 +149,7 @@ const Dashboard = () => {
       },
       {
         name: "Manage Listings",
-        href: "/dashboard/admin/menu-items",
+        href: "/dashboard/admin/listings",
         icon: Tag,
         tint: "bg-brand-50 text-brand-700 ring-brand-100",
         description: "Approve, reject, feature or remove marketplace listings.",

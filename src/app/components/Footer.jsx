@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -23,7 +23,7 @@ import {
 import Logo from "./brand/Logo";
 
 // ============================================================
-// BECHAKENA.COM — SITE FOOTER
+// BECHAKENA.COM â€” SITE FOOTER
 // Newsletter UI + navigation + contact info + social links.
 // ============================================================
 
@@ -38,7 +38,7 @@ const exploreLinks = [
 const marketplaceLinks = [
   { name: "Start Selling", href: "/signup" },
   { name: "Become a Seller", href: "/become-seller" },
-  { name: "Seller Dashboard", href: "/dashboard/vendor" },
+  { name: "Seller Dashboard", href: "/dashboard/seller" },
   { name: "My Orders", href: "/dashboard/user/orders" },
   { name: "Help & FAQ", href: "/contact#faq" },
 ];
@@ -64,7 +64,7 @@ const contactInfo = [
   {
     icon: Clock,
     label: "Support hours",
-    lines: ["Sat–Thu · 9:00 AM – 8:00 PM"],
+    lines: ["Satâ€“Thu Â· 9:00 AM â€“ 8:00 PM"],
   },
 ];
 
@@ -158,7 +158,7 @@ export default function Footer() {
             </h2>
 
             <p className="mt-2 max-w-xl text-sm leading-6 text-paper/65">
-              New categories, local picks and simple ways to sell more — no
+              New categories, local picks and simple ways to sell more â€” no
               spam, unsubscribe whenever you like.
             </p>
           </div>
@@ -235,7 +235,7 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              aria-label="BechaKena.com — home"
+              aria-label="BechaKena.com â€” home"
               className="inline-flex rounded-xl"
             >
               <Logo theme="dark" size="md" withTagline />
@@ -243,7 +243,7 @@ export default function Footer() {
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-paper/65">
               BechaKena.com is a community marketplace for new and used
-              products — a simple, trustworthy place to buy and sell quality
+              products â€” a simple, trustworthy place to buy and sell quality
               things and find something you&apos;ll love for less.
             </p>
 
@@ -373,7 +373,7 @@ export default function Footer() {
         {/* ============ BOTTOM BAR ============ */}
         <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
           <p className="text-[13px] text-paper/55">
-            © 2026{" "}
+            Â© 2026{" "}
             <span className="font-bold text-paper">
               BechaKena<span className="text-accent-300">.com</span>
             </span>

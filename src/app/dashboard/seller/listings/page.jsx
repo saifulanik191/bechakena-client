@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// PAGE: /dashboard/vendor/menu-items  (sidebar: "My Listings")
+// PAGE: /dashboard/seller/listings  (sidebar: "My Listings")
 // Seller's own listing list + approval status badge.
 //
 // Actions:
 //   - View details (public /alllisting/[id] link)
 //   - Update -> inline edit form -> PUT /menu-items/:id
 //   - Manage availability -> approved <-> inactive toggle (PUT status)
-//   - Delete -> two-step inline confirm (browser confirm NA — toast use)
+//   - Delete -> two-step inline confirm (browser confirm NA â€” toast use)
 //
 // APPROVAL WORKFLOW: new items are saved as "pending" on the server and
 // an admin approves/rejects them from Manage Listings. Rejected/pending
@@ -106,7 +106,7 @@ const MyMenuItemsPage = () => {
 
         if (err instanceof TypeError || String(err.message).includes("fetch")) {
           setError(
-            "Can't reach the server — run 'node index.js' in bechakena-server.",
+            "Can't reach the server â€” run 'node index.js' in bechakena-server.",
           );
         } else {
           setError(err.message);
@@ -135,12 +135,12 @@ const MyMenuItemsPage = () => {
   // Helper: server fetch err message
   const humanError = (err, fallback) => {
     if (err instanceof TypeError || String(err.message).includes("fetch")) {
-      return "Can't reach the server — run 'node index.js' in bechakena-server.";
+      return "Can't reach the server â€” run 'node index.js' in bechakena-server.";
     }
     return err.message || fallback;
   };
 
-  // ============ ITEM DELETE (two-step confirm — browser confirm NA) ============
+  // ============ ITEM DELETE (two-step confirm â€” browser confirm NA) ============
   const handleDelete = async (item) => {
     if (deletingId) return;
     setDeletingId(item._id);
@@ -204,7 +204,7 @@ const MyMenuItemsPage = () => {
 
       toast.success(
         next === "inactive"
-          ? `"${item.name}" paused — buyers can't order it right now.`
+          ? `"${item.name}" paused â€” buyers can't order it right now.`
           : `"${item.name}" is live again!`,
         { id: toastId },
       );
@@ -346,7 +346,7 @@ const MyMenuItemsPage = () => {
           </div>
 
           <Link
-            href="/dashboard/vendor/add-menu-item"
+            href="/dashboard/seller/listings/create"
             className="inline-flex items-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             <Plus className="h-4 w-4" />
@@ -398,12 +398,12 @@ const MyMenuItemsPage = () => {
             </h3>
 
             <p className="mt-2 max-w-sm text-sm text-[#5C6B65]">
-              Add your first listing — it goes to admin review, then appears in
+              Add your first listing â€” it goes to admin review, then appears in
               Browse Listings.
             </p>
 
             <Link
-              href="/dashboard/vendor/add-menu-item"
+              href="/dashboard/seller/listings/create"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               <Plus className="h-4 w-4" />
@@ -493,7 +493,7 @@ const MyMenuItemsPage = () => {
                         </button>
                       )}
 
-                      {/* Availability toggle — approved <-> inactive */}
+                      {/* Availability toggle â€” approved <-> inactive */}
                       {(status === "approved" || status === "inactive") && (
                         <button
                           onClick={() => handleToggleAvailability(item)}
@@ -511,7 +511,7 @@ const MyMenuItemsPage = () => {
                         </button>
                       )}
 
-                      {/* Delete — two-step inline confirm (browser confirm NA) */}
+                      {/* Delete â€” two-step inline confirm (browser confirm NA) */}
                       {confirmDeleteId === item._id ? (
                         <>
                           <button

@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// CHECKOUT PAGE — /checkout/[id]
+// CHECKOUT PAGE â€” /checkout/[id]
 // Reached from "Buy now" on the listing details page.
 // Collects buyer details and places the order via POST /orders.
 // Buyer-only: sellers and admins can't place orders (server too).
@@ -32,7 +32,7 @@ import { createOrderCheckout } from "@/app/lib/payment";
 const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
 
-// Today's date in Bangladesh (YYYY-MM-DD) — the order's base delivery date.
+// Today's date in Bangladesh (YYYY-MM-DD) â€” the order's base delivery date.
 const getTodayDhakaDate = () =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Dhaka",
@@ -293,7 +293,7 @@ const CheckoutPage = () => {
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={
-                currentRole === "seller" ? "/dashboard/vendor" : "/dashboard/admin"
+                currentRole === "seller" ? "/dashboard/seller" : "/dashboard/admin"
               }
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 text-sm font-bold text-white transition hover:bg-brand-800"
             >
@@ -430,7 +430,7 @@ const CheckoutPage = () => {
               </span>
 
               <h2 className="mt-4 text-2xl font-extrabold tracking-[-0.02em] text-ink">
-                {paymentError ? "Order created — payment not started" : "Order created!"}
+                {paymentError ? "Order created â€” payment not started" : "Order created!"}
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-muted">
@@ -603,7 +603,7 @@ const CheckoutPage = () => {
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Preparing secure checkout…
+                      Preparing secure checkoutâ€¦
                     </>
                   ) : (
                     <>

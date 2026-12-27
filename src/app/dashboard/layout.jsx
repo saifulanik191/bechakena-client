@@ -59,7 +59,7 @@ const DashboardLayout = ({ children }) => {
 
   const requiredRole = pathname?.startsWith("/dashboard/admin")
     ? "admin"
-    : pathname?.startsWith("/dashboard/vendor")
+    : pathname?.startsWith("/dashboard/seller")
       ? "seller"
       : isBuyerArea
         ? "user"
@@ -77,7 +77,7 @@ const DashboardLayout = ({ children }) => {
   const isBlockedSellerRoute =
     Boolean(user) &&
     isSellerPending &&
-    Boolean(pathname?.startsWith("/dashboard/vendor/"));
+    Boolean(pathname?.startsWith("/dashboard/seller/"));
 
   // ============ REDIRECT IF NOT LOGGED IN / WRONG ROLE ============
   useEffect(() => {
@@ -98,7 +98,7 @@ const DashboardLayout = ({ children }) => {
     }
 
     if (isBlockedSellerRoute) {
-      router.replace("/dashboard/vendor");
+      router.replace("/dashboard/seller");
     }
   }, [
     isPending,
@@ -130,7 +130,7 @@ const DashboardLayout = ({ children }) => {
       },
       {
         name: "Browse Listings",
-        href: "/dashboard/user/menu",
+        href: "/dashboard/user/browse",
         icon: LayoutGrid,
       },
       {
@@ -148,22 +148,22 @@ const DashboardLayout = ({ children }) => {
     seller: [
       {
         name: "Overview",
-        href: "/dashboard/vendor",
+        href: "/dashboard/seller",
         icon: Store,
       },
       {
         name: "Add Listing",
-        href: "/dashboard/vendor/add-menu-item",
+        href: "/dashboard/seller/listings/create",
         icon: PlusCircle,
       },
       {
         name: "My Listings",
-        href: "/dashboard/vendor/menu-items",
+        href: "/dashboard/seller/listings",
         icon: Tag,
       },
       {
         name: "Orders",
-        href: "/dashboard/vendor/orders",
+        href: "/dashboard/seller/sales",
         icon: ShoppingBag,
       },
     ],
@@ -186,7 +186,7 @@ const DashboardLayout = ({ children }) => {
       },
       {
         name: "Manage Listings",
-        href: "/dashboard/admin/menu-items",
+        href: "/dashboard/admin/listings",
         icon: Tag,
       },
       {
@@ -215,12 +215,12 @@ const DashboardLayout = ({ children }) => {
   // ============ GET ROLE NAV ITEMS ============
   // Pending/rejected sellers see the buyer navigation inside /dashboard/user
   // (so their orders, reviews and application status stay reachable) and the
-  // application-only navigation inside /dashboard/vendor.
+  // application-only navigation inside /dashboard/seller.
   const currentNavItems = isBuyerArea
     ? navItems.user
     : isSellerPending
       ? [
-          { name: "Overview", href: "/dashboard/vendor", icon: Store },
+          { name: "Overview", href: "/dashboard/seller", icon: Store },
           { name: "Application Status", href: "/become-seller", icon: Clock },
         ]
       : navItems[userRole] || [];

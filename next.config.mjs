@@ -37,6 +37,39 @@ const nextConfig = {
         destination: "/dashboard/user/:path*",
         permanent: true,
       },
+      // BechaKena rename: legacy PizzaHub-era dashboard paths keep working.
+      // Sub-routes are mapped explicitly because the new structure groups
+      // them under /dashboard/seller/listings and /dashboard/seller/sales.
+      {
+        source: "/dashboard/vendor",
+        destination: "/dashboard/seller",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/vendor/add-menu-item",
+        destination: "/dashboard/seller/listings/create",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/vendor/menu-items",
+        destination: "/dashboard/seller/listings",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/vendor/orders",
+        destination: "/dashboard/seller/sales",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/admin/menu-items",
+        destination: "/dashboard/admin/listings",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/user/menu",
+        destination: "/dashboard/user/browse",
+        permanent: true,
+      },
     ];
   },
 

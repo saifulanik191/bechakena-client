@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// ADMIN — MANAGE SELLERS (Phase 08)
+// ADMIN â€” MANAGE SELLERS (Phase 08)
 // GET   /admin/sellers?search=&status=&suspended=
 // GET   /admin/sellers/:id
 // GET   /admin/sellers/:id/listings
@@ -350,7 +350,7 @@ const ManageSellersPage = () => {
               {card.label}
             </p>
             <p className={`mt-2 text-3xl font-bold ${card.color}`}>
-              {statsLoading && stats === null ? "—" : card.value ?? 0}
+              {statsLoading && stats === null ? "â€”" : card.value ?? 0}
             </p>
             <p className="mt-1 text-xs text-[#5C6B65]">{card.hint}</p>
           </div>
@@ -473,7 +473,7 @@ const ManageSellersPage = () => {
                           {seller.listingsCount ?? 0}
                         </p>
                         <p className="mt-0.5 text-[11px] text-[#8A9691]">
-                          {seller.approvedListingsCount ?? 0} approved ·{" "}
+                          {seller.approvedListingsCount ?? 0} approved Â·{" "}
                           {seller.pendingListingsCount ?? 0} pending
                         </p>
                       </td>
@@ -698,11 +698,11 @@ const ManageSellersPage = () => {
                 {formatDate(detail.data.seller.sellerApprovedAt)}
               </InfoItem>
               <InfoItem label="Listings">
-                {detail.data.stats.listingsCount} total ·{" "}
+                {detail.data.stats.listingsCount} total Â·{" "}
                 {detail.data.stats.approvedListingsCount} approved
               </InfoItem>
               <InfoItem label="Orders received">
-                {detail.data.stats.ordersCount} total ·{" "}
+                {detail.data.stats.ordersCount} total Â·{" "}
                 {detail.data.stats.salesCount} accepted
               </InfoItem>
               <InfoItem label="Sales total">
@@ -743,7 +743,7 @@ const ManageSellersPage = () => {
 
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <InfoItem label="Business name">
-                      {detail.data.application.businessName || "—"}
+                      {detail.data.application.businessName || "â€”"}
                     </InfoItem>
                     <InfoItem label="Document uploaded">
                       {detail.data.application.documentUrl ? (
@@ -757,7 +757,7 @@ const ManageSellersPage = () => {
                           <ExternalLink aria-hidden="true" className="h-3 w-3" />
                         </a>
                       ) : (
-                        "—"
+                        "â€”"
                       )}
                     </InfoItem>
                     {detail.data.application.businessDescription && (
@@ -809,7 +809,7 @@ const ManageSellersPage = () => {
                   Listings ({detail.listings.length})
                 </h3>
                 <a
-                  href={`/dashboard/admin/menu-items?search=${encodeURIComponent(
+                  href={`/dashboard/admin/listings?search=${encodeURIComponent(
                     detail.data.seller.email || "",
                   )}`}
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#15493A] hover:underline"
@@ -916,7 +916,7 @@ const ManageSellersPage = () => {
                               {sale.listingTitle || "Listing"}
                             </td>
                             <td className="px-4 py-3 text-[#5C6B65]">
-                              {sale.buyerName || sale.buyerEmail || "—"}
+                              {sale.buyerName || sale.buyerEmail || "â€”"}
                             </td>
                             <td className="px-4 py-3 font-semibold text-[#14201C]">
                               {formatTaka(sale.amount)}
@@ -934,7 +934,7 @@ const ManageSellersPage = () => {
                             <td className="px-4 py-3 text-xs capitalize text-[#5C6B65]">
                               {sale.paymentStatus}
                               {sale.refundStatus !== "none"
-                                ? ` · refund ${sale.refundStatus}`
+                                ? ` Â· refund ${sale.refundStatus}`
                                 : ""}
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 text-xs text-[#5C6B65]">

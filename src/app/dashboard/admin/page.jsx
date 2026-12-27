@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// ADMIN — PLATFORM OVERVIEW (Phase 08)
+// ADMIN â€” PLATFORM OVERVIEW (Phase 08)
 // GET /admin/stats (admin JWT required) returns every platform
 // number pre-aggregated by the backend: totals, order revenue,
 // status breakdowns and 12-month trends.
@@ -51,7 +51,7 @@ const MODULES = [
       "Review applications, approve or reject sellers, suspend accounts and inspect seller listings and sales.",
   },
   {
-    href: "/dashboard/admin/menu-items",
+    href: "/dashboard/admin/listings",
     icon: Tag,
     title: "Manage Listings",
     description:
@@ -182,14 +182,14 @@ const AdminDashboard = () => {
               icon={Users}
               label="Total Users"
               value={displayCount(stats.totalUsers)}
-              hint={`${displayCount(stats.totalBuyers)} buyers · ${displayCount(stats.totalAdmins)} admins`}
+              hint={`${displayCount(stats.totalBuyers)} buyers Â· ${displayCount(stats.totalAdmins)} admins`}
               tone="red"
             />
             <StatCard
               icon={Store}
               label="Total Sellers"
               value={displayCount(stats.totalSellers ?? stats.totalVendors)}
-              hint={`${displayCount(stats.approvedSellers)} approved · ${displayCount(stats.pendingSellers)} pending`}
+              hint={`${displayCount(stats.approvedSellers)} approved Â· ${displayCount(stats.pendingSellers)} pending`}
               tone="amber"
             />
             <StatCard
@@ -203,7 +203,7 @@ const AdminDashboard = () => {
               icon={ShoppingBag}
               label="Total Orders"
               value={displayCount(stats.totalOrders)}
-              hint={`${displayCount(stats.pendingOrders)} pending · ${displayCount(stats.acceptedOrders)} accepted or delivered`}
+              hint={`${displayCount(stats.pendingOrders)} pending Â· ${displayCount(stats.acceptedOrders)} accepted or delivered`}
               tone="green"
             />
             <StatCard
@@ -217,16 +217,16 @@ const AdminDashboard = () => {
               icon={FileText}
               label="Pending Seller Applications"
               value={pendingApplications}
-              hint={`${displayCount(stats.totalReviews)} reviews · ${displayCount(stats.totalCategories)} categories · ${pendingRefunds} refunds`}
+              hint={`${displayCount(stats.totalReviews)} reviews Â· ${displayCount(stats.totalCategories)} categories Â· ${pendingRefunds} refunds`}
               tone="amber"
             />
           </div>
 
-          {/* ============ BACKEND ANALYTICS — MONTHLY ORDER TRENDS + LISTINGS ============ */}
+          {/* ============ BACKEND ANALYTICS â€” MONTHLY ORDER TRENDS + LISTINGS ============ */}
           <div className="mt-6 grid gap-5 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <TrendLines
-                title="Monthly order trends — last 12 months"
+                title="Monthly order trends â€” last 12 months"
                 data={monthlyOrderTrends}
                 series={[
                   { key: "orders", name: "Orders", color: "#F59E0B" },
@@ -288,7 +288,7 @@ const AdminDashboard = () => {
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <TrendLines
-                title="Seller approval trends — last 12 months"
+                title="Seller approval trends â€” last 12 months"
                 data={sellerApprovalTrends}
                 series={[
                   { key: "applications", name: "Applications", color: "#0EA5E9" },
@@ -324,7 +324,7 @@ const AdminDashboard = () => {
 
           <div className="mt-5">
             <TrendLines
-              title="Marketplace growth — users, listings & orders"
+              title="Marketplace growth â€” users, listings & orders"
               data={monthlyTrends}
               series={[
                 { key: "users", name: "New users", color: "#0EA5E9" },
@@ -342,7 +342,7 @@ const AdminDashboard = () => {
               <p className="font-bold">Needs attention:</p>
               {pendingListings > 0 && (
                 <Link
-                  href="/dashboard/admin/menu-items"
+                  href="/dashboard/admin/listings"
                   className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold underline-offset-2 hover:underline"
                 >
                   {pendingListings} pending listings

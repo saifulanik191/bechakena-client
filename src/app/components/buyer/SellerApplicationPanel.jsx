@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// BECOME A SELLER — shared application panel
+// BECOME A SELLER â€” shared application panel
 // Used by /become-seller and /dashboard/user/become-seller.
 // GET  /seller/application   (current user's latest application)
 // POST /seller/apply         (business name, description, NID/document)
@@ -369,14 +369,14 @@ const SellerApplicationPanel = () => {
             description="Seller tools are unlocked. Create listings, manage availability and handle incoming buyer orders from your seller dashboard."
           >
             <Link
-              href="/dashboard/vendor"
+              href="/dashboard/seller"
               className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               Open seller dashboard
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/dashboard/vendor/add-menu-item"
+              href="/dashboard/seller/listings/create"
               className="inline-flex items-center gap-2 rounded-full border border-[#E3DCD0] bg-white px-5 py-2.5 text-sm font-bold text-[#15493A] transition hover:border-[#15493A]"
             >
               Add a listing
@@ -391,7 +391,7 @@ const SellerApplicationPanel = () => {
           status="pending"
           application={application}
           title="Application pending admin approval"
-          description="Your seller application has been received and is waiting for an admin review. You can keep using the buyer dashboard — buying, tracking orders and leaving reviews stay available while you wait. Seller tools unlock once approved."
+          description="Your seller application has been received and is waiting for an admin review. You can keep using the buyer dashboard â€” buying, tracking orders and leaving reviews stay available while you wait. Seller tools unlock once approved."
         />
       )}
 
@@ -507,7 +507,7 @@ const SellerApplicationPanel = () => {
                       </p>
                       <p className="mt-0.5 text-xs text-[#8A9691]">
                         {documentFile
-                          ? `${Math.max(1, Math.round(documentFile.size / 1024))} KB · ready to upload`
+                          ? `${Math.max(1, Math.round(documentFile.size / 1024))} KB Â· ready to upload`
                           : ""}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -542,7 +542,7 @@ const SellerApplicationPanel = () => {
                       Upload NID / document
                     </label>
                     <p className="mt-2 text-[11px] text-[#8A9691]">
-                      JPG, PNG or WEBP · Max 5MB
+                      JPG, PNG or WEBP Â· Max 5MB
                     </p>
                   </div>
                 )}
@@ -701,7 +701,7 @@ function ApplicationStatusCard({
                 Business name
               </dt>
               <dd className="mt-1 break-words text-sm font-bold text-[#14201C]">
-                {application.businessName || "—"}
+                {application.businessName || "â€”"}
               </dd>
             </div>
             <div>
@@ -717,7 +717,7 @@ function ApplicationStatusCard({
                 Business description
               </dt>
               <dd className="mt-1 whitespace-pre-line text-sm leading-6 text-[#14201C]">
-                {application.businessDescription || "—"}
+                {application.businessDescription || "â€”"}
               </dd>
             </div>
 
@@ -788,7 +788,7 @@ function ApplicationStatusCard({
       {status === "pending" && (
         <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-[#14201C]/70">
           <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          Applications are usually reviewed within 1–2 business days. This page
+          Applications are usually reviewed within 1â€“2 business days. This page
           updates automatically when an admin approves or rejects your
           application.
         </p>

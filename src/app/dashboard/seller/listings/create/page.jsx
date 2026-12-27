@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// PAGE: /dashboard/vendor/add-menu-item
+// PAGE: /dashboard/seller/listings/create
 // Seller adds a new product listing (and a category if needed).
 //
 // IMPORTANT: New listings start as "pending" on the server and
@@ -22,7 +22,7 @@ const SERVER_URL =
 // ============ DEFAULT CATEGORIES (fallback dropdown if API returns none) ============
 const FALLBACK_CATEGORIES = MARKETPLACE_CATEGORIES.map((c) => c.title);
 
-// Special value — select e eta choose korle "new category" input khule ashe
+// Special value â€” select e eta choose korle "new category" input khule ashe
 const NEW_CATEGORY_OPTION = "__new_category__";
 
 const AddMenuItemPage = () => {
@@ -35,7 +35,7 @@ const AddMenuItemPage = () => {
   const [price, setPrice] = useState("");
   const [location, setLocation] = useState("");
   // CHANGED: "Image URL" text input er bodol e ekhon file upload (imgbb)
-  // — file select korle submit er somoy /api/upload-image e jabe,
+  // â€” file select korle submit er somoy /api/upload-image e jabe,
   // tarpor oi image URL ta item save hobe.
   const [imageFile, setImageFile] = useState(null);
 
@@ -149,7 +149,7 @@ const AddMenuItemPage = () => {
         finalCategory = catData.name;
       }
 
-      // ============ ITEM SAVE (server e status "pending" — admin approve korbe) ============
+      // ============ ITEM SAVE (server e status "pending" â€” admin approve korbe) ============
       const sessionRes = await authClient.getSession();
       const user = sessionRes?.data?.user;
 
@@ -195,7 +195,7 @@ const AddMenuItemPage = () => {
       // Browser "Failed to fetch" dey jokhon API server (localhost:8000) i running na
       if (err instanceof TypeError || String(err.message).includes("fetch")) {
         toast.error(
-          "Can't reach the server — run 'node index.js' in bechakena-server, then try again.",
+          "Can't reach the server â€” run 'node index.js' in bechakena-server, then try again.",
           { id: toastId },
         );
       } else {
@@ -221,7 +221,7 @@ const AddMenuItemPage = () => {
         </h1>
 
         <p className="mt-2 text-[#5C6B65]">
-          New listings go to admin review first — they appear in Browse Listings
+          New listings go to admin review first â€” they appear in Browse Listings
           once approved.
         </p>
       </div>
@@ -359,9 +359,9 @@ const AddMenuItemPage = () => {
             </div>
           </div>
 
-          {/* ---- Image (imgbb file upload — optional) ---- */}
+          {/* ---- Image (imgbb file upload â€” optional) ---- */}
           {/* CHANGED: Age "Image URL" text input chilo, ekhon simple file
-              picker — file select korlei submit er somoy imgbb te upload
+              picker â€” file select korlei submit er somoy imgbb te upload
               hobe (kono link copy korte hobe na). */}
           <div>
             <label
@@ -372,7 +372,7 @@ const AddMenuItemPage = () => {
             </label>
 
             <p className="mt-0.5 text-xs text-[#8A9691]">
-              optional — JPG, PNG or WEBP, max 5MB
+              optional â€” JPG, PNG or WEBP, max 5MB
             </p>
 
             <input
@@ -405,7 +405,7 @@ const AddMenuItemPage = () => {
               )}
             </button>
 
-            {/* Quick preview link — kothay item ta dekhabe */}
+            {/* Quick preview link â€” kothay item ta dekhabe */}
             <Link
               href="/alllisting"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#5C6B65] transition hover:text-[#15493A]"
@@ -419,7 +419,7 @@ const AddMenuItemPage = () => {
 
       {/* ---- BACK TO OVERVIEW ---- */}
       <Link
-        href="/dashboard/vendor"
+        href="/dashboard/seller"
         className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#5C6B65] transition hover:text-[#15493A]"
       >
         <ArrowLeft className="h-4 w-4" />

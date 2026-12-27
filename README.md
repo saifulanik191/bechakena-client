@@ -1,4 +1,4 @@
-# BechaKena.com — Online Buy & Sell Marketplace (Client)
+﻿# BechaKena.com â€” Online Buy & Sell Marketplace (Client)
 
 BechaKena.com is a full-stack, role-based online **Buy & Sell marketplace** for
 new and used products. It connects buyers with local sellers: buyers browse and
@@ -16,78 +16,80 @@ repository (links below).
 
 ## Important Features
 
-- **Authentication (Better Auth)** — email + password registration with account
+- **Authentication (Better Auth)** â€” email + password registration with account
   type selection (Buyer / Seller), Google sign-in, and password rules (min 6
   characters, one uppercase, one lowercase). Admin accounts **cannot** be created
   through public registration (enforced with a server-side database hook).
-- **Seller applications** — buyers can apply from `/become-seller`; the account
+- **Seller applications** â€” buyers can apply from `/become-seller`; the account
   becomes a seller with `sellerStatus = "pending"` until an admin approves or
   rejects it. Pending/rejected sellers can sign in but cannot publish listings
   or use seller tools.
-- **Canonical roles** — `user` (buyer), `seller`, `admin`. Legacy `customer` and
+- **Canonical roles** â€” `user` (buyer), `seller`, `admin`. Legacy `customer` and
   `vendor` records are normalized in shared helpers so existing accounts keep
   working without a database migration.
-- **Role-based dashboards** — separate Buyer, Seller and Admin dashboards with
+- **Role-based dashboards** â€” separate Buyer, Seller and Admin dashboards with
   sidebar navigation; URL-protected routes (`src/proxy.js`) redirect
   unauthenticated users and prevent one role from opening another role's
-  dashboard. Existing route prefixes (`/dashboard/customer`,
-  `/dashboard/vendor`) are kept for compatibility.
-- **Public marketplace pages** — Home (`/`), Browse Listings (`/alllisting`;
+  dashboard. Canonical prefixes are `/dashboard/user` (buyer),
+  `/dashboard/seller` (seller) and `/dashboard/admin`; legacy URLs
+  (`/dashboard/customer*`, `/dashboard/vendor*`, `/dashboard/user/menu`,
+  `/dashboard/admin/menu-items`) permanently redirect there.
+- **Public marketplace pages** â€” Home (`/`), Browse Listings (`/alllisting`;
   legacy `/menu` redirects here), Listing Details (`/alllisting/[id]`),
   Categories (`/categories`), About Us (`/about`) and Contact (`/contact`) are
   all open to visitors without signing in.
-  - **Home** — hero with **Explore Listings** and **Start Selling** CTAs,
+  - **Home** â€” hero with **Explore Listings** and **Start Selling** CTAs,
     featured approved listings (falls back to newest approved listings),
     popular categories, How BechaKena Works, Why BechaKena.com, community
     reviews (shown only when real reviews exist) and a final selling CTA.
-  - **Browse Listings** — search by name/description, filter by category and
+  - **Browse Listings** â€” search by name/description, filter by category and
     location, price/name sorting, loading skeletons and empty/error states.
-  - **Listing cards** — image, title, short description, price in BDT,
+  - **Listing cards** â€” image, title, short description, price in BDT,
     category, condition, seller location and a **View Details** button.
-  - **Listing details** — public gallery, seller info, Taka pricing, reviews,
+  - **Listing details** â€” public gallery, seller info, Taka pricing, reviews,
     Wishlist toggle and **Buy now** (opens the buyer-only checkout).
-  - **Categories** — live category cards from `GET /categories/full` with
+  - **Categories** â€” live category cards from `GET /categories/full` with
     listing counts and links to filtered Browse Listings.
-- **Listing details + checkout** (`/alllisting/[id]` → `/checkout/[id]`) —
+- **Listing details + checkout** (`/alllisting/[id]` â†’ `/checkout/[id]`) â€”
   gallery with multiple images, seller info, Taka pricing and a Wishlist toggle.
   **Buy now** opens the buyer-only checkout form (full name, shipping address,
   phone number) with an order summary and places the order through the existing
   `POST /orders` API. Sellers can't order their own listings and admins can't
-  place orders — enforced on the server.
-- **Listing approval workflow** — new seller listings are saved as `pending` and
+  place orders â€” enforced on the server.
+- **Listing approval workflow** â€” new seller listings are saved as `pending` and
   only appear publicly after an admin approves them; sellers can edit their
-  listings and pause/activate availability (`inactive` ↔ `approved`).
-- **Order management** — sellers accept/reject only *pending* orders (once);
+  listings and pause/activate availability (`inactive` â†” `approved`).
+- **Order management** â€” sellers accept/reject only *pending* orders (once);
   buyers can cancel only their own pending orders.
-- **Stripe subscription (seller only)** — "Upgrade to Premium" opens a Stripe
+- **Stripe subscription (seller only)** â€” "Upgrade to Premium" opens a Stripe
   Checkout Session; the payment is verified server-side and by **webhook**, never
   by the success redirect. Free plan allows up to 3 active listings, Premium is
   unlimited.
-- **Admin panel** — overview statistics with charts, user search/role filter,
+- **Admin panel** â€” overview statistics with charts, user search/role filter,
   seller application review, listing review (approve/reject/status/delete) and a
   read-only transactions table.
-- **AI Seller (global floating chat, Phase 10)** — a Gemini-powered shopping
+- **AI Seller (global floating chat, Phase 10)** â€” a Gemini-powered shopping
   assistant available on **every page** from a bottom-right **"Need a hand?"**
-  pill button. It opens a popup with the green brand header (*AI Seller — Here
+  pill button. It opens a popup with the green brand header (*AI Seller â€” Here
   to help you find a good thing*), a welcome bubble, suggestion chips
   (*Furniture under 10,000*, *How do I sell?*), an *Ask me anything...* input
   and send button. Answers are grounded in **real approved listings** from the
-  backend — with product cards (price in ৳, condition, category, location), a
+  backend â€” with product cards (price in à§³, condition, category, location), a
   **Closest options outside your filters** section explaining mismatches,
   category chips, typing/retryable error bubbles and Bangla replies for Bangla
   messages. The browser only calls the same-origin `POST /api/chat` route; the
   Gemini key stays server-side. Chat requires a logged-in BechaKena account by
   default (`CHATBOT_REQUIRE_AUTH=true`). The old `/assistant` page is retired
   and redirects to `/?chat=open`, which opens the popup.
-- **Profile settings** — name and profile image (ImgBB upload) can be edited;
+- **Profile settings** â€” name and profile image (ImgBB upload) can be edited;
   role and subscription status are read-only and stripped server-side.
-- **Polish** — toast notifications (no browser alerts), route-level loading
+- **Polish** â€” toast notifications (no browser alerts), route-level loading
   states, custom 404 page, error states on every data fetch, Framer Motion
   animations on the homepage, fully responsive layout.
 
 ## Brand & Visual Direction
 
-- **Name:** BechaKena — **Website:** BechaKena.com
+- **Name:** BechaKena â€” **Website:** BechaKena.com
 - **Palette:** warm paper `#F7F4EE`, forest green `#15493A` / `#21614F`, amber
   `#E39A3B`, ink `#14201C`
 - **Logo:** green square "B" mark (`src/app/components/brand/Logo.jsx`) with
@@ -97,9 +99,9 @@ repository (links below).
 
 **Frontend**
 
-- Next.js 16 (App Router, Turbopack) — plain JavaScript (no TypeScript)
+- Next.js 16 (App Router, Turbopack) â€” plain JavaScript (no TypeScript)
 - React 19 + React Compiler
-- Tailwind CSS v4 (no config file — CSS-first setup)
+- Tailwind CSS v4 (no config file â€” CSS-first setup)
 - Better Auth (MongoDB adapter + JWT plugin) with Google OAuth
 - Framer Motion (homepage animations)
 - Recharts (dashboard charts)
@@ -113,7 +115,7 @@ repository (links below).
 
 ## Environment Variables
 
-Copy `env-example` to `.env` and fill in the values. **`.env` is git-ignored —
+Copy `env-example` to `.env` and fill in the values. **`.env` is git-ignored â€”
 never commit secrets.** Variable names are unchanged from the previous setup.
 
 | Variable | Description |
@@ -128,10 +130,10 @@ never commit secrets.** Variable names are unchanged from the previous setup.
 | `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 | `STRIPE_SECRET_KEY` | Stripe secret key (server-side checkout route) |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
-| `STRIPE_PRICE_ID` | Optional — recurring Price ID for the Premium plan |
+| `STRIPE_PRICE_ID` | Optional â€” recurring Price ID for the Premium plan |
 | `GEMINI_API_KEY` | **Server-only** Google AI Studio key for AI Seller (`https://aistudio.google.com/apikey`). Never use a `NEXT_PUBLIC_*` prefix. Without it `GET /api/chat` reports `configured: false` and `POST /api/chat` returns **503 `AI_NOT_CONFIGURED`** |
 | `GEMINI_MODEL` | Gemini model used by `/api/chat` (default `gemini-3.5-flash-lite`; the guide's `gemini-3.8-flash` can be used if your quota has capacity) |
-| `CHATBOT_REQUIRE_AUTH` | `true` (default) — only logged-in Better Auth users can chat (`401 UNAUTHORIZED` otherwise). `false` makes AI Seller public; the route still rate limits each visitor |
+| `CHATBOT_REQUIRE_AUTH` | `true` (default) â€” only logged-in Better Auth users can chat (`401 UNAUTHORIZED` otherwise). `false` makes AI Seller public; the route still rate limits each visitor |
 
 > **Where to put AI Seller secrets:** add the three `GEMINI_*` /
 > `CHATBOT_REQUIRE_AUTH` variables to `.env.local` (or your Vercel project
@@ -147,12 +149,12 @@ npm install
 
 # 2. Configure environment
 cp env-example .env
-#    → fill BETTER_AUTH_URL, BETTER_AUTH_SECRET, MONGODB_URI,
+#    â†’ fill BETTER_AUTH_URL, BETTER_AUTH_SECRET, MONGODB_URI,
 #      NEXT_PUBLIC_SERVER_URL, IMGBB_API_KEY, Google + Stripe keys
 # Then add AI Seller secrets to .env.local:
 #    GEMINI_API_KEY=..., GEMINI_MODEL=gemini-3.5-flash-lite, CHATBOT_REQUIRE_AUTH=true
 
-# 3. Start the API (separate terminal) — see server repository
+# 3. Start the API (separate terminal) â€” see server repository
 cd ../bechakena-server && npm install && npm run dev   # http://localhost:8000
 
 # 4. Start the client
@@ -164,9 +166,9 @@ Other scripts: `npm run build` (production build), `npm run lint` (ESLint).
 ## Implementation Notes
 
 **Advanced search and sorting.**
-Browse Listings keeps three client-side filters — text query (matches listing
-name *and* description), category tabs, and a location select — plus a sort select
-(`Newest`, `Price: Low→High`, `Price: High→Low`, `Name: A→Z`). The same filters
+Browse Listings keeps three client-side filters â€” text query (matches listing
+name *and* description), category tabs, and a location select â€” plus a sort select
+(`Newest`, `Price: Lowâ†’High`, `Price: Highâ†’Low`, `Name: Aâ†’Z`). The same filters
 are also supported by the API as query parameters
 (`GET /menu-items?search=&category=&location=&sort=price&order=asc`), with the
 search term escaped server-side to prevent regex injection, so results can be
@@ -185,7 +187,7 @@ marketplace pages (including `/alllisting/[id]`) are never redirected.
 
 **AI Seller (floating chat + `/api/chat`).**
 
-- **Widget** — `src/app/components/chatbot/Chatbot.jsx` is mounted once in
+- **Widget** â€” `src/app/components/chatbot/Chatbot.jsx` is mounted once in
   `src/app/layout.js` after `Footer`, so the bottom-right **"Need a hand?"**
   pill and its popup are available on every page. It is not linked from the
   Navbar or Footer anymore. The widget keeps the conversation while navigating
@@ -195,12 +197,12 @@ marketplace pages (including `/alllisting/[id]`) are never redirected.
   The widget checks `GET /api/chat` for `configured` / `requireAuth` and
   disables the composer with a login prompt when `CHATBOT_REQUIRE_AUTH=true`
   and no Better Auth session exists.
-- **Route** — `src/app/api/chat/route.js` is the only server entry point:
+- **Route** â€” `src/app/api/chat/route.js` is the only server entry point:
   1. Checks the Better Auth session with
      `auth.api.getSession({ headers: await headers() })` when auth is required
      (401 JSON otherwise) and applies an in-memory per-user/IP rate limit
      (20 requests/minute).
-  2. Validates `{ message, history? }` (message 1–600 chars, history trimmed to
+  2. Validates `{ message, history? }` (message 1â€“600 chars, history trimmed to
      the last 12 user/assistant messages).
   3. Calls Gemini (`@google/genai`, `ai.interactions.create`, `store: false`,
      `thinking_level: "low"`, `max_output_tokens: 700`) as a **planner** that
@@ -220,11 +222,11 @@ marketplace pages (including `/alllisting/[id]`) are never redirected.
      itself; cards and links never come from model text. Errors are returned as
      `{ error, code }` with `400 INVALID_MESSAGE`, `401 UNAUTHORIZED`,
      `429 AI_RATE_LIMITED`, `502 AI_UNAVAILABLE`, `503 AI_NOT_CONFIGURED` or
-     `504 AI_TIMEOUT` — never with upstream details or the API key.
-- **Old `/assistant` page** — removed; `next.config.mjs` permanently redirects
+     `504 AI_TIMEOUT` â€” never with upstream details or the API key.
+- **Old `/assistant` page** â€” removed; `next.config.mjs` permanently redirects
   `/assistant` to `/?chat=open`, and the widget detects `?chat=open` to open
   itself on the home page.
-- **Security** — `GEMINI_API_KEY` is read only in the server route (never
+- **Security** â€” `GEMINI_API_KEY` is read only in the server route (never
   logged, never returned by `GET /api/chat`, never sent to the browser).
   `CHATBOT_REQUIRE_AUTH=false` is supported for a public assistant, but leaves
   only the route's rate limiter protecting the key's quota.
@@ -232,33 +234,38 @@ marketplace pages (including `/alllisting/[id]`) are never redirected.
 **Legacy route names (kept intentionally).**
 The public browse route is `/alllisting` with details at `/alllisting/[id]`
 (permanent redirects map old `/menu` and `/menu/:id` URLs), checkout lives at
-`/checkout/[id]`, and dashboard route prefixes are `/dashboard/customer`
-(buyer) and `/dashboard/vendor` (seller). API paths such as `/menu-items`,
+`/checkout/[id]`, and dashboard routes are `/dashboard/user` (buyer),
+`/dashboard/seller` (seller) and `/dashboard/admin` (admin) — with their
+spec sub-routes such as `/dashboard/seller/listings`,
+`/dashboard/seller/listings/create`, `/dashboard/seller/sales` and
+`/dashboard/admin/listings`. Old dashboard URLs (`/dashboard/customer*`,
+`/dashboard/vendor*`, `/dashboard/user/menu`, `/dashboard/admin/menu-items`)
+permanently redirect to the new ones. API paths such as `/menu-items`,
 `/orders/customer/:email` and `/orders/vendor/:email` are also unchanged to
-avoid breaking existing links and contracts — only the user-facing labels use
+avoid breaking existing links and contracts â€” only the user-facing labels use
 marketplace terminology (Listings, Buyers, Sellers).
 
 ## Project Structure
 
 ```
 src/
-├── proxy.js                 # Route protection (dashboards + checkout + become-seller)
-├── app/
-│   ├── page.js              # Home (hero, featured listings, categories, how it works, why choose, reviews, seller CTA)
-│   ├── alllisting/          # Browse Listings + /alllisting/[id] details + loading skeletons
-│   ├── categories/          # Live backend categories + loading skeleton
-│   ├── about/ contact/      # About Us and Contact pages
-│   ├── checkout/            # /checkout/[id] buyer checkout + order summary
-│   ├── login/ signup/       # Better Auth pages
-│   ├── become-seller/       # Seller application page
-│   ├── dashboard/           # Role-based dashboards (vendor/customer/admin paths)
-│   │   ├── Charts.jsx       # Shared Recharts components
-│   │   └── vendor|customer|admin/...
-│   ├── api/                 # /api/auth, /api/chat (AI Seller), /api/upload-image, /api/checkout_sessions
-│   ├── components/          # Navbar, Footer, chatbot/ (floating AI Seller), home/*, listings/*, menu/*, motion/*
-│   ├── lib/                 # auth.js (server), auth-client.js, payment.js, roles.js, categories.js, marketplace.js, currency.js, ai/website-context.js
-│   └── icon.svg             # Favicon / app icon
-└── success/ cancel/         # Stripe Checkout return pages
+â”œâ”€â”€ proxy.js                 # Route protection (dashboards + checkout + become-seller)
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ page.js              # Home (hero, featured listings, categories, how it works, why choose, reviews, seller CTA)
+â”‚   â”œâ”€â”€ alllisting/          # Browse Listings + /alllisting/[id] details + loading skeletons
+â”‚   â”œâ”€â”€ categories/          # Live backend categories + loading skeleton
+â”‚   â”œâ”€â”€ about/ contact/      # About Us and Contact pages
+â”‚   â”œâ”€â”€ checkout/            # /checkout/[id] buyer checkout + order summary
+â”‚   â”œâ”€â”€ login/ signup/       # Better Auth pages
+â”‚   â”œâ”€â”€ become-seller/       # Seller application page
+â”‚   â”œâ”€â”€ dashboard/           # Role-based dashboards (user/seller/admin paths)
+â”‚   â”‚   â”œâ”€â”€ Charts.jsx       # Shared Recharts components
+â”‚   â”‚   â””â”€â”€ user|seller|admin/...
+â”‚   â”œâ”€â”€ api/                 # /api/auth, /api/chat (AI Seller), /api/upload-image, /api/checkout_sessions
+â”‚   â”œâ”€â”€ components/          # Navbar, Footer, chatbot/ (floating AI Seller), home/*, listings/*, menu/*, motion/*
+â”‚   â”œâ”€â”€ lib/                 # auth.js (server), auth-client.js, payment.js, roles.js, categories.js, marketplace.js, currency.js, ai/website-context.js
+â”‚   â””â”€â”€ icon.svg             # Favicon / app icon
+â””â”€â”€ success/ cancel/         # Stripe Checkout return pages
 ```
 
 ## Deployment Notes

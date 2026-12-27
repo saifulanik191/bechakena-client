@@ -61,7 +61,7 @@ export default async function SuccessPage({ searchParams }) {
         title="Missing payment session"
         actions={
           <Link
-            href="/dashboard/vendor"
+            href="/dashboard/seller"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             Back to plans
@@ -96,7 +96,7 @@ export default async function SuccessPage({ searchParams }) {
         title="Payment session not found"
         actions={
           <Link
-            href="/dashboard/vendor"
+            href="/dashboard/seller"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             Back to plans
@@ -153,7 +153,7 @@ export default async function SuccessPage({ searchParams }) {
         actions={
           <>
             <Link
-              href="/dashboard/vendor"
+              href="/dashboard/seller"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               Try again
@@ -263,7 +263,7 @@ export default async function SuccessPage({ searchParams }) {
           {/* ============ ACTIONS ============ */}
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/dashboard/vendor"
+              href="/dashboard/seller"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
             >
               View my plan
@@ -271,7 +271,7 @@ export default async function SuccessPage({ searchParams }) {
             </Link>
 
             <Link
-              href="/dashboard/vendor"
+              href="/dashboard/seller"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#E3DCD0] px-5 py-3 text-sm font-bold text-[#14201C] transition hover:border-[#15493A] hover:text-[#15493A]"
             >
               Open seller dashboard

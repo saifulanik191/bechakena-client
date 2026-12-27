@@ -19,7 +19,7 @@ export const SELLER_STATUS = Object.freeze({
 
 export const ROLE_HOME = Object.freeze({
   user: "/dashboard/user",
-  seller: "/dashboard/vendor",
+  seller: "/dashboard/seller",
   admin: "/dashboard/admin",
 });
 

@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// BUYER DASHBOARD — OVERVIEW  (/dashboard/user)
+// BUYER DASHBOARD â€” OVERVIEW  (/dashboard/user)
 // GET /buyer/overview (auth required, scoped to the verified buyer)
 // Shows: Total Orders, Total Amount Spent, Wishlist Count,
 // Recent Orders and Recent Reviews.
@@ -84,7 +84,7 @@ const BuyerOverviewPage = () => {
         description="Your orders, spending, wishlist and reviews at a glance."
       >
         <Link
-          href="/dashboard/user/menu"
+          href="/dashboard/user/browse"
           className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
         >
           <ShoppingBag className="h-4 w-4" />
@@ -152,11 +152,11 @@ const BuyerOverviewPage = () => {
                 No orders yet
               </p>
               <p className="mt-1 max-w-sm text-sm text-[#5C6B65]">
-                Browse listings and place your first order — it will show up
+                Browse listings and place your first order â€” it will show up
                 here right away.
               </p>
               <Link
-                href="/dashboard/user/menu"
+                href="/dashboard/user/browse"
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#15493A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#103A2F]"
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -195,7 +195,7 @@ const BuyerOverviewPage = () => {
                         {order.listingTitle || "Listing"}
                       </Link>
                       <p className="mt-0.5 text-xs text-[#8A9691]">
-                        {formatDate(order.createdAt)} ·{" "}
+                        {formatDate(order.createdAt)} Â·{" "}
                         {formatTaka(order.amount ?? order.total)}
                       </p>
                     </div>

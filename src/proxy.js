@@ -6,9 +6,8 @@ import { ROLE_HOME, isApprovedSeller, normalizeRole } from "./app/lib/roles";
 // Routes that require an APPROVED seller. Pending/rejected sellers may log
 // in and view their application status, but cannot open seller tools.
 const SELLER_ONLY_PREFIXES = [
-  "/dashboard/vendor/add-menu-item",
-  "/dashboard/vendor/menu-items",
-  "/dashboard/vendor/orders",
+  "/dashboard/seller/listings",
+  "/dashboard/seller/sales",
 ];
 
 const matchesPrefix = (pathname, prefix) =>
@@ -16,7 +15,7 @@ const matchesPrefix = (pathname, prefix) =>
 
 const requiredRoleFor = (pathname) => {
   if (matchesPrefix(pathname, "/dashboard/admin")) return "admin";
-  if (matchesPrefix(pathname, "/dashboard/vendor")) return "seller";
+  if (matchesPrefix(pathname, "/dashboard/seller")) return "seller";
   // Phase 07 canonical buyer dashboard. Legacy /dashboard/customer is
   // permanently redirected in next.config.mjs; keep the guard as a fallback.
   if (
@@ -66,7 +65,7 @@ export async function proxy(request) {
       SELLER_ONLY_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix))
     ) {
       return NextResponse.redirect(
-        new URL("/dashboard/vendor", request.url),
+        new URL("/dashboard/seller", request.url),
       );
     }
 

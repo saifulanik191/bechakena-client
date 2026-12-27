@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// Seller overview — stats and charts come from the Phase 11
+// Seller overview â€” stats and charts come from the Phase 11
 // MongoDB aggregation endpoint GET /seller/analytics (approved
 // seller JWT required): listings, orders, revenue, monthly revenue
 // trends, listing status distribution and top listings.
@@ -95,7 +95,7 @@ const VendorDashboard = () => {
   }, [user, isPending, sellerApproved]);
 
   const summary = analytics?.summary || {};
-  const summaryValue = (key) => (loading ? "—" : Number(summary[key] || 0));
+  const summaryValue = (key) => (loading ? "â€”" : Number(summary[key] || 0));
 
   const listingStatusData = (analytics?.listingStatusDistribution || []).map(
     (row) => ({
@@ -125,7 +125,7 @@ const VendorDashboard = () => {
   const topListingsData = (analytics?.topListings || []).map((row) => ({
     name:
       String(row.title || "Untitled").length > 14
-        ? `${String(row.title).slice(0, 13)}…`
+        ? `${String(row.title).slice(0, 13)}â€¦`
         : String(row.title || "Untitled"),
     value: Number(row.views || 0),
     color: "#15493A",
@@ -227,7 +227,7 @@ const VendorDashboard = () => {
           icon={Tag}
           label="Total Listings"
           value={summaryValue("totalListings")}
-          hint={`${Number(summary.pendingListings || 0)} pending review · ${Number(summary.totalViews || 0)} total views`}
+          hint={`${Number(summary.pendingListings || 0)} pending review Â· ${Number(summary.totalViews || 0)} total views`}
         />
         <StatCard
           icon={CheckCircle2}
@@ -240,7 +240,7 @@ const VendorDashboard = () => {
           icon={ShoppingBag}
           label="Total Orders"
           value={summaryValue("totalOrders")}
-          hint={`${Number(summary.deliveredOrders || 0)} delivered · ${Number(summary.pendingOrders || 0)} pending`}
+          hint={`${Number(summary.deliveredOrders || 0)} delivered Â· ${Number(summary.pendingOrders || 0)} pending`}
           tone="dark"
         />
         <StatCard
@@ -260,7 +260,7 @@ const VendorDashboard = () => {
         <StatCard
           icon={Banknote}
           label="Total Revenue"
-          value={loading ? "—" : formatTaka(summary.revenue || 0)}
+          value={loading ? "â€”" : formatTaka(summary.revenue || 0)}
           hint={`${Number(summary.revenueOrders || 0)} confirmed order${
             Number(summary.revenueOrders || 0) === 1 ? "" : "s"
           } (excl. refunded/cancelled)`}
@@ -280,10 +280,10 @@ const VendorDashboard = () => {
           <div className="mt-6 grid gap-5 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <TrendLines
-                title="Monthly revenue — last 12 months"
+                title="Monthly revenue â€” last 12 months"
                 data={analytics.monthlyRevenueTrends || []}
                 series={[
-                  { key: "revenue", name: "Revenue (৳)", color: "#1D7A4C" },
+                  { key: "revenue", name: "Revenue (à§³)", color: "#1D7A4C" },
                 ]}
                 height={260}
               />
@@ -322,7 +322,7 @@ const VendorDashboard = () => {
       {/* QUICK ACTIONS */}
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <Link
-          href="/dashboard/vendor/add-menu-item"
+          href="/dashboard/seller/listings/create"
           className="group rounded-2xl border border-[#E3DCD0] bg-white p-6 transition hover:-translate-y-1 hover:border-[#15493A] hover:shadow-lg"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF5F2] text-[#15493A]">
@@ -342,7 +342,7 @@ const VendorDashboard = () => {
         </Link>
 
         <Link
-          href="/dashboard/vendor/orders"
+          href="/dashboard/seller/sales"
           className="group rounded-2xl border border-[#E3DCD0] bg-white p-6 transition hover:-translate-y-1 hover:border-[#15493A] hover:shadow-lg"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F7F4EE] text-[#14201C]">

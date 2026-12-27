@@ -34,7 +34,7 @@ const CancelPage = () => (
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <Link
-          href="/dashboard/vendor"
+          href="/dashboard/seller"
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#15493A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#103A2F]"
         >
           Back to plans

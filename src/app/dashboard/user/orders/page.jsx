@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 // ============================================================
-// BUYER DASHBOARD — MY ORDERS  (/dashboard/user/orders)
+// BUYER DASHBOARD â€” MY ORDERS  (/dashboard/user/orders)
 // GET  /orders/mine            (owner-scoped list)
 // POST /orders/:id/cancel      (pending orders only)
 // Shows: Order ID, Listing title, Amount, Payment status,
@@ -152,7 +152,7 @@ const BuyerOrdersPage = () => {
         description="Track every order from pending to delivered, open its details, confirm delivery, leave a review and download receipts."
       >
         <Link
-          href="/dashboard/user/menu"
+          href="/dashboard/user/browse"
           className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
         >
           <ShoppingBag className="h-4 w-4" />
@@ -172,10 +172,10 @@ const BuyerOrdersPage = () => {
         <EmptyState
           icon={ClipboardList}
           title="No orders yet"
-          description="Browse listings and place your first order — it will appear here right away with its status and details."
+          description="Browse listings and place your first order â€” it will appear here right away with its status and details."
         >
           <Link
-            href="/dashboard/user/menu"
+            href="/dashboard/user/browse"
             className="inline-flex items-center gap-2 rounded-full bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             <LayoutGrid className="h-4 w-4" />
@@ -292,7 +292,7 @@ const BuyerOrdersPage = () => {
                                   {order.listingTitle || "Listing"}
                                 </p>
                                 <p className="mt-0.5 text-xs text-[#8A9691]">
-                                  Qty {order.quantity || 1} ·{" "}
+                                  Qty {order.quantity || 1} Â·{" "}
                                   {order.sellerName ||
                                     order.sellerEmail ||
                                     "Seller"}

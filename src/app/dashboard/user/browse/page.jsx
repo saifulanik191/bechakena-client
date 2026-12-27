@@ -1,5 +1,5 @@
-// ============================================================
-// BUYER DASHBOARD — BROWSE LISTINGS  (/dashboard/user/menu)
+﻿// ============================================================
+// BUYER DASHBOARD â€” BROWSE LISTINGS  (/dashboard/user/browse)
 // Same public /alllisting listing, but rendered inside the buyer
 // dashboard layout (sidebar stays visible).
 // ============================================================
@@ -52,7 +52,7 @@ export default async function BuyerBrowseMenuPage() {
           {error
             ? "We couldn't load the listings right now."
             : items.length > 0
-              ? `${items.length} ${items.length === 1 ? "listing" : "listings"} available right now — search, filter by category or location, and find your next find.`
+              ? `${items.length} ${items.length === 1 ? "listing" : "listings"} available right now â€” search, filter by category or location, and find your next find.`
               : "Everything our sellers publish shows up right here."}
         </p>
       </div>
@@ -76,7 +76,7 @@ export default async function BuyerBrowseMenuPage() {
           </p>
 
           <Link
-            href="/dashboard/user/menu"
+            href="/dashboard/user/browse"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#15493A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#103A2F]"
           >
             <RefreshCw className="h-4 w-4" />
