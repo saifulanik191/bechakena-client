@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Armchair,
@@ -16,9 +17,8 @@ import Reveal from "../motion/Reveal";
 
 // ============================================================
 // HOME — HERO BANNER
-// Marketplace-first hero with category illustration cards.
-// Product listings themselves are loaded from the API in the
-// Featured Listings section below — no fake products here.
+// Marketplace-first hero with a real marketplace photo backdrop,
+// a dark black filter for contrast, and category illustration cards.
 // ============================================================
 
 const trustPoints = [
@@ -29,32 +29,43 @@ const trustPoints = [
 
 export default function Banner() {
   return (
-    <section className="relative isolate overflow-hidden border-b border-line/60 bg-paper">
-      {/* Subtle dot-grid texture, fading toward the bottom */}
+    <section className="relative isolate overflow-hidden border-b border-black/20 bg-brand-900 text-white">
+      {/* Marketplace backdrop + dark/black overlay filter */}
+      <Image
+        src="/images/hero-marketplace.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_78%)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent_78%)]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at center, rgba(21,73,58,0.14) 1px, transparent 1.2px)",
-          backgroundSize: "24px 24px",
-        }}
+        className="absolute inset-0 bg-black/60"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-brand-900/75 via-transparent to-black/25"
       />
 
       <div className="container-page relative grid items-center gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-20 xl:py-24">
         {/* ============ COPY ============ */}
         <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-brand-700 shadow-sm sm:text-[11px]">
-            <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-accent-500" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white shadow-sm backdrop-blur sm:text-[11px]">
+            <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-accent-300" />
             The community marketplace for new &amp; used goods
           </span>
 
-          <h1 className="mt-5 font-display text-[42px] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[60px] xl:text-[68px]">
+          <h1 className="mt-5 font-display text-[42px] font-extrabold leading-[1.02] tracking-[-0.045em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[60px] xl:text-[68px]">
             Buy smart.
             <br />
             Sell easy.
             <br />
-            <span className="relative inline-block text-brand-700">
+            <span className="relative inline-block text-accent-300">
               Love it twice.
               <svg
                 aria-hidden="true"
@@ -73,7 +84,7 @@ export default function Banner() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+          <p className="mt-7 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
             BechaKena.com brings local buyers and sellers together in one
             trustworthy place. Discover quality new and used products for less —
             or clear some space and turn the things you no longer use into
@@ -83,7 +94,7 @@ export default function Banner() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/alllisting"
-              className="btn btn-primary h-12 px-6 text-base"
+              className="btn btn-accent h-12 px-6 text-base shadow-lg"
             >
               Explore Listings
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -91,19 +102,19 @@ export default function Banner() {
 
             <Link
               href="/signup"
-              className="btn btn-secondary h-12 px-6 text-base"
+              className="btn h-12 border border-white/25 bg-white/10 px-6 text-base text-white backdrop-blur transition hover:border-white/40 hover:bg-white/20"
             >
-              <Tag aria-hidden="true" className="h-4 w-4 text-brand-700" />
+              <Tag aria-hidden="true" className="h-4 w-4 text-accent-300" />
               Start Selling
             </Link>
           </div>
 
-          <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-line pt-6 text-sm font-semibold text-ink/75">
+          <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-white/15 pt-6 text-sm font-semibold text-white/85">
             {trustPoints.map((point) => (
               <li key={point} className="inline-flex items-center gap-2">
                 <CheckCircle2
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-brand-600"
+                  className="h-4 w-4 shrink-0 text-accent-300"
                 />
                 {point}
               </li>
@@ -117,7 +128,7 @@ export default function Banner() {
             {/* Flat geometric accents */}
             <div
               aria-hidden="true"
-              className="absolute left-[10%] top-[6%] h-[72%] w-[72%] rounded-full border border-dashed border-brand-300/70"
+              className="absolute left-[10%] top-[6%] h-[72%] w-[72%] rounded-full border border-dashed border-white/35"
             />
             <div
               aria-hidden="true"

@@ -1,8 +1,9 @@
 // ============================================================
 // BROWSE LISTINGS PAGE — BECHAKENA.COM
-// Server-fetches approved, publicly visible listings from the
-// canonical /listings endpoint and delegates tabs, search, filters
-// and cards to MenuGrid.
+// Server-fetches the backend-filtered, sorted and paginated listing
+// page from GET /listings/search. Search, filters and pagination are
+// executed in MongoDB by the API — the browser never filters the full
+// dataset locally.
 // If the API server (localhost:8000) is offline, a friendly
 // error state is shown instead of crashing.
 // ============================================================
@@ -13,7 +14,7 @@ import { AlertTriangle, RefreshCw, Search } from "lucide-react";
 
 import MenuGrid from "../components/menu/MenuGrid";
 import ListingGridSkeleton from "../components/listings/ListingCardSkeleton";
-import { getPublicListings } from "../lib/marketplace";
+import { getPublicListingsSearch } from "../lib/marketplace";
 
 export const metadata = {
   title: "Browse Listings",
@@ -21,21 +22,47 @@ export const metadata = {
     "Browse approved new and used product listings from local sellers on BechaKena.com — search, filter and find your next favourite thing.",
 };
 
-async function loadListings() {
+const QUERY_KEYS = [
+  "search",
+  "category",
+  "condition",
+  "location",
+  "minPrice",
+  "maxPrice",
+  "sort",
+  "page",
+  "limit",
+];
+
+async function loadListings(query) {
   try {
-    const items = await getPublicListings();
-    return { items, error: "" };
+    const result = await getPublicListingsSearch(query);
+    return { result, error: "" };
   } catch (err) {
     // Re-throw Next's dynamic-render signal so the page is not cached at build.
     if (String(err?.message || "").includes("Dynamic server usage")) throw err;
 
     console.error("Listings Fetch Error:", err);
-    return { items: [], error: err.message || "Could not reach the server" };
+    return { result: null, error: err.message || "Could not reach the server" };
   }
 }
 
-export default async function MenuListingPage() {
-  const { items, error } = await loadListings();
+export default async function MenuListingPage({ searchParams }) {
+  const resolvedParams = (await searchParams) || {};
+  const apiQuery = new URLSearchParams();
+
+  QUERY_KEYS.forEach((key) => {
+    const raw = resolvedParams[key];
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof value === "string" && value.trim()) {
+      apiQuery.set(key, value.trim());
+    }
+  });
+
+  const queryString = apiQuery.toString();
+  const { result, error } = await loadListings(queryString);
+  const total = result?.pagination?.total ?? 0;
+  const hasQuery = queryString.length > 0;
 
   return (
     <div className="min-h-screen bg-paper py-10 text-ink sm:py-14">
@@ -55,11 +82,13 @@ export default async function MenuListingPage() {
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">
             {error
               ? "We couldn't load the listings right now."
-              : items.length > 0
-                ? `${items.length} ${
-                    items.length === 1 ? "listing" : "listings"
+              : total > 0
+                ? `${total} ${
+                    total === 1 ? "listing" : "listings"
                   } from local sellers — search, filter and find your next favourite thing.`
-                : "Everything our sellers publish shows up right here."}
+                : hasQuery
+                  ? "No listings match the current search and filters."
+                  : "Everything our sellers publish shows up right here."}
           </p>
         </div>
       </div>
@@ -102,13 +131,13 @@ export default async function MenuListingPage() {
               </div>
             }
           >
-            <MenuGrid items={items} />
+            <MenuGrid result={result} />
           </Suspense>
         </div>
       )}
 
       {/* SHORTCUT FOR SELLERS */}
-      {!error && items.length === 0 && (
+      {!error && !hasQuery && total === 0 && (
         <p className="container-page mt-8 text-center text-sm text-muted">
           Have something to sell?{" "}
           <Link

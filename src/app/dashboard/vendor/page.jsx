@@ -1,28 +1,30 @@
 "use client";
 
 // ============================================================
-// Seller overview page — stats are dynamic:
-// counts come from the seller's listings and buyer orders API:
-//   Total Listings / Active Listings / Pending Orders / Accepted Orders
+// Seller overview — stats and charts come from the Phase 11
+// MongoDB aggregation endpoint GET /seller/analytics (approved
+// seller JWT required): listings, orders, revenue, monthly revenue
+// trends, listing status distribution and top listings.
 // ============================================================
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Tag,
+  ArrowRight,
+  Banknote,
+  CheckCheck,
   CheckCircle2,
   Clock,
-  CheckCheck,
-  Crown,
+  Loader2,
   PlusCircle,
   ShoppingBag,
-  ArrowRight,
-  Loader2,
+  Tag,
 } from "lucide-react";
 
 import StatCard from "../StatCard";
-import { StatusDonut, CountBars } from "../Charts";
+import { CountBars, StatusDonut, TrendLines } from "../Charts";
 import { authClient } from "@/app/lib/auth-client";
+import { formatTaka } from "@/app/lib/currency";
 import {
   isApprovedSeller,
   normalizeRole,
@@ -40,71 +42,94 @@ const VendorDashboard = () => {
     normalizeRole(user?.role) === "seller" && !sellerApproved;
   const sellerStatus = normalizeSellerStatus(user);
 
-  // ============ DYNAMIC DATA STATE ============
-  const [items, setItems] = useState([]);
-  const [orders, setOrders] = useState([]);
+  // ============ BACKEND AGGREGATION DATA ============
+  const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
-  // ============ LISTINGS + ORDERS + PLAN FETCH ============
   useEffect(() => {
-    const fetchData = async () => {
+    if (isPending || !user || !sellerApproved) return undefined;
+
+    let cancelled = false;
+
+    const fetchAnalytics = async () => {
       try {
+        setLoading(true);
+        setLoadError("");
+
         const { data: tokenData, error: tokenError } = await authClient.token();
 
         if (tokenError || !tokenData?.token) {
           throw new Error("Authentication required. Please login again.");
         }
 
-        const headers = { Authorization: `Bearer ${tokenData.token}` };
+        const res = await fetch(`${SERVER_URL}/seller/analytics`, {
+          headers: { Authorization: `Bearer ${tokenData.token}` },
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
 
-        const [itemsRes, ordersRes] = await Promise.all([
-          fetch(`${SERVER_URL}/menu-items/vendor/${user.email}`, {
-            headers,
-            cache: "no-store",
-          }),
-          fetch(`${SERVER_URL}/orders/vendor/${user.email}`, {
-            headers,
-            cache: "no-store",
-          }),
-        ]);
+        if (!res.ok) {
+          throw new Error(
+            data.message || data.msg || "Could not load seller analytics.",
+          );
+        }
 
-        const itemsData = await itemsRes.json();
-        const ordersData = await ordersRes.json();
-
-        setItems(itemsRes.ok && Array.isArray(itemsData) ? itemsData : []);
-        setOrders(ordersRes.ok && Array.isArray(ordersData) ? ordersData : []);
+        if (!cancelled) setAnalytics(data);
       } catch (err) {
-        // Server off hole overview tobeo thik thakbe (shob 0 dekhabe)
-        console.error("Vendor Overview Fetch Error:", err);
-        setItems([]);
-        setOrders([]);
+        console.error("Vendor Analytics Fetch Error:", err);
+        if (!cancelled) {
+          setAnalytics(null);
+          setLoadError(err.message || "Could not load seller analytics.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    if (isPending) return;
-    if (!user) return;
+    fetchAnalytics();
 
-    // Pending / rejected sellers cannot call seller-only APIs. The dashboard
-    // layout shows their application status instead of the seller stats.
-    if (!sellerApproved) return;
-
-    fetchData();
+    return () => {
+      cancelled = true;
+    };
   }, [user, isPending, sellerApproved]);
 
-  // ============ DYNAMIC COUNTS ============
-  const stats = useMemo(
-    () => ({
-      totalItems: items.length,
-      // approved (ba legacy item jekhane status nei) = active
-      activeItems: items.filter((i) => (i.status || "approved") === "approved")
-        .length,
-      pendingOrders: orders.filter((o) => o.status === "pending").length,
-      acceptedOrders: orders.filter((o) => o.status === "accepted").length,
+  const summary = analytics?.summary || {};
+  const summaryValue = (key) => (loading ? "—" : Number(summary[key] || 0));
+
+  const listingStatusData = (analytics?.listingStatusDistribution || []).map(
+    (row) => ({
+      name: row.status || "approved",
+      value: Number(row.count ?? row.value ?? 0),
     }),
-    [items, orders],
   );
+
+  const orderStatusColors = {
+    pending: "#F59E0B",
+    confirmed: "#0EA5E9",
+    accepted: "#1D7A4C",
+    shipped: "#0F766E",
+    delivered: "#0F766E",
+    rejected: "#B42318",
+    cancelled: "#94A3B8",
+  };
+
+  const orderStatusData = (analytics?.orderStatusDistribution || []).map(
+    (row) => ({
+      name: row.status || "pending",
+      value: Number(row.count ?? row.value ?? 0),
+      color: orderStatusColors[row.status] || "#15493A",
+    }),
+  );
+
+  const topListingsData = (analytics?.topListings || []).map((row) => ({
+    name:
+      String(row.title || "Untitled").length > 14
+        ? `${String(row.title).slice(0, 13)}…`
+        : String(row.title || "Untitled"),
+    value: Number(row.views || 0),
+    color: "#15493A",
+  }));
 
   // ============ PENDING / REJECTED SELLER VIEW ============
   // Pending sellers can log in, but seller-only data and tools stay locked
@@ -201,79 +226,89 @@ const VendorDashboard = () => {
         <StatCard
           icon={Tag}
           label="Total Listings"
-          value={loading ? "—" : stats.totalItems}
-          hint="Items in your listings"
+          value={summaryValue("totalListings")}
+          hint={`${Number(summary.pendingListings || 0)} pending review · ${Number(summary.totalViews || 0)} total views`}
         />
         <StatCard
           icon={CheckCircle2}
           label="Active Listings"
-          value={loading ? "—" : stats.activeItems}
+          value={summaryValue("activeListings")}
           hint="Approved and visible to buyers"
           tone="green"
         />
         <StatCard
+          icon={ShoppingBag}
+          label="Total Orders"
+          value={summaryValue("totalOrders")}
+          hint={`${Number(summary.deliveredOrders || 0)} delivered · ${Number(summary.pendingOrders || 0)} pending`}
+          tone="dark"
+        />
+        <StatCard
           icon={Clock}
           label="Pending Orders"
-          value={loading ? "—" : stats.pendingOrders}
+          value={summaryValue("pendingOrders")}
           hint="Awaiting your response"
           tone="amber"
         />
         <StatCard
           icon={CheckCheck}
           label="Accepted Orders"
-          value={loading ? "—" : stats.acceptedOrders}
+          value={summaryValue("acceptedOrders")}
           hint="Orders you have confirmed"
+          tone="green"
+        />
+        <StatCard
+          icon={Banknote}
+          label="Total Revenue"
+          value={loading ? "—" : formatTaka(summary.revenue || 0)}
+          hint={`${Number(summary.revenueOrders || 0)} confirmed order${
+            Number(summary.revenueOrders || 0) === 1 ? "" : "s"
+          } (excl. refunded/cancelled)`}
           tone="green"
         />
       </div>
 
-      {/* CHARTS — doc: "Statistics cards, plus charts and graphs" */}
-      {!loading && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          <StatusDonut
-            title="Orders by status"
-            data={[
-              { name: "pending", value: stats.pendingOrders },
-              { name: "accepted", value: stats.acceptedOrders },
-              {
-                name: "rejected",
-                value: orders.filter((o) => o.status === "rejected").length,
-              },
-              {
-                name: "cancelled",
-                value: orders.filter((o) => o.status === "cancelled").length,
-              },
-            ]}
-          />
+      {!loading && loadError && (
+        <p className="mt-4 rounded-2xl border border-[#F0E0BC] bg-[#FFF9E8] px-4 py-3 text-sm font-semibold text-[#7A4B12]">
+          {loadError}
+        </p>
+      )}
 
-          <CountBars
-            title="Listings by status"
-            data={[
-              {
-                name: "Approved",
-                color: "#1D7A4C",
-                value: items.filter(
-                  (i) => (i.status || "approved") === "approved",
-                ).length,
-              },
-              {
-                name: "Pending",
-                color: "#F59E0B",
-                value: items.filter((i) => i.status === "pending").length,
-              },
-              {
-                name: "Rejected",
-                color: "#15493A",
-                value: items.filter((i) => i.status === "rejected").length,
-              },
-              {
-                name: "Inactive",
-                color: "#94A3B8",
-                value: items.filter((i) => i.status === "inactive").length,
-              },
-            ]}
-          />
-        </div>
+      {/* BACKEND AGGREGATION CHARTS */}
+      {!loading && analytics && (
+        <>
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <TrendLines
+                title="Monthly revenue — last 12 months"
+                data={analytics.monthlyRevenueTrends || []}
+                series={[
+                  { key: "revenue", name: "Revenue (৳)", color: "#1D7A4C" },
+                ]}
+                height={260}
+              />
+            </div>
+
+            <StatusDonut
+              title="Listings by status"
+              data={listingStatusData}
+              height={260}
+            />
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <CountBars
+              title="Orders by status"
+              data={orderStatusData}
+              height={230}
+            />
+            <CountBars
+              title="Top listings by views"
+              data={topListingsData}
+              height={230}
+            />
+          </div>
+        </>
       )}
 
       {/* ============ LOADING NOTE ============ */}

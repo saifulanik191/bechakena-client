@@ -13,6 +13,7 @@ import toast, { Toaster } from "react-hot-toast";
 import {
   ArrowRight,
   Banknote,
+  FileText,
   LayoutGrid,
   RefreshCw,
   RotateCcw,
@@ -121,6 +122,15 @@ const AdminDashboard = () => {
   const displayCount = (value) => (value === undefined || value === null ? 0 : value);
   const initialLoading = loading && !stats;
   const monthlyTrends = stats?.monthlyTrends || [];
+  const monthlyOrderTrends = stats?.monthlyOrderTrends || [];
+  const popularCategories = stats?.popularCategories || [];
+  const listingDistribution = stats?.listingDistribution || [];
+  const sellerApprovalTrends = stats?.sellerApprovalTrends || [];
+  const pendingApplications = displayCount(
+    stats?.pendingSellerApplications ?? stats?.pendingSellers,
+  );
+  const pendingRefunds = displayCount(stats?.pendingRefunds);
+  const pendingListings = displayCount(stats?.pendingItems);
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -204,32 +214,32 @@ const AdminDashboard = () => {
               tone="green"
             />
             <StatCard
-              icon={RotateCcw}
-              label="Pending Refunds"
-              value={displayCount(stats.pendingRefunds)}
-              hint={`${displayCount(stats.totalReviews)} reviews · ${displayCount(stats.totalCategories)} categories`}
+              icon={FileText}
+              label="Pending Seller Applications"
+              value={pendingApplications}
+              hint={`${displayCount(stats.totalReviews)} reviews · ${displayCount(stats.totalCategories)} categories · ${pendingRefunds} refunds`}
               tone="amber"
             />
           </div>
 
-          {/* ============ MONTHLY TRENDS + STATUS BREAKDOWN ============ */}
+          {/* ============ BACKEND ANALYTICS — MONTHLY ORDER TRENDS + LISTINGS ============ */}
           <div className="mt-6 grid gap-5 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <TrendLines
-                title="Monthly trends — last 12 months"
-                data={monthlyTrends}
+                title="Monthly order trends — last 12 months"
+                data={monthlyOrderTrends}
                 series={[
-                  { key: "users", name: "New users", color: "#0EA5E9" },
-                  { key: "listings", name: "New listings", color: "#15493A" },
                   { key: "orders", name: "Orders", color: "#F59E0B" },
+                  { key: "delivered", name: "Delivered", color: "#1D7A4C" },
+                  { key: "cancelled", name: "Cancelled", color: "#94A3B8" },
                 ]}
                 height={270}
               />
             </div>
 
             <StatusDonut
-              title="Orders by status"
-              data={(stats.ordersByStatus || []).map((row) => ({
+              title="Total listing distribution"
+              data={listingDistribution.map((row) => ({
                 name: row.status,
                 value: row.count,
               }))}
@@ -239,8 +249,8 @@ const AdminDashboard = () => {
 
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
             <CountBars
-              title="Order revenue by month (BDT)"
-              data={monthlyTrends.map((row) => ({
+              title="Platform revenue by month (BDT)"
+              data={monthlyOrderTrends.map((row) => ({
                 name: row.label,
                 value: row.revenue,
                 color: "#15493A",
@@ -249,13 +259,45 @@ const AdminDashboard = () => {
             />
 
             <StatusDonut
-              title="Listings by status"
-              data={(stats.itemsByStatus || []).map((row) => ({
+              title="Orders by status"
+              data={(stats.ordersByStatus || []).map((row) => ({
                 name: row.status,
                 value: row.count,
               }))}
               height={240}
             />
+
+            <CountBars
+              title="Popular categories"
+              data={popularCategories.slice(0, 6).map((row, index) => ({
+                name: row.name,
+                value: row.listings,
+                color: [
+                  "#15493A",
+                  "#E39A3B",
+                  "#0EA5E9",
+                  "#7C3AED",
+                  "#1D7A4C",
+                  "#B45309",
+                ][index % 6],
+              }))}
+              height={240}
+            />
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <TrendLines
+                title="Seller approval trends — last 12 months"
+                data={sellerApprovalTrends}
+                series={[
+                  { key: "applications", name: "Applications", color: "#0EA5E9" },
+                  { key: "approved", name: "Approved", color: "#1D7A4C" },
+                  { key: "rejected", name: "Rejected", color: "#B42318" },
+                ]}
+                height={250}
+              />
+            </div>
 
             <CountBars
               title="Users by role"
@@ -276,37 +318,51 @@ const AdminDashboard = () => {
                   color: "#7C3AED",
                 },
               ]}
+              height={250}
+            />
+          </div>
+
+          <div className="mt-5">
+            <TrendLines
+              title="Marketplace growth — users, listings & orders"
+              data={monthlyTrends}
+              series={[
+                { key: "users", name: "New users", color: "#0EA5E9" },
+                { key: "listings", name: "New listings", color: "#15493A" },
+                { key: "orders", name: "Orders", color: "#F59E0B" },
+              ]}
               height={240}
             />
           </div>
 
-          {(stats.pendingItems > 0 ||
-            stats.pendingSellers > 0 ||
-            stats.pendingRefunds > 0) && (
+          {(pendingListings > 0 ||
+            pendingApplications > 0 ||
+            pendingRefunds > 0) && (
             <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#F0E0BC] bg-[#FFF9E8] px-5 py-4 text-sm text-[#7A4B12]">
               <p className="font-bold">Needs attention:</p>
-              {stats.pendingItems > 0 && (
+              {pendingListings > 0 && (
                 <Link
                   href="/dashboard/admin/menu-items"
                   className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold underline-offset-2 hover:underline"
                 >
-                  {stats.pendingItems} pending listings
+                  {pendingListings} pending listings
                 </Link>
               )}
-              {stats.pendingSellers > 0 && (
+              {pendingApplications > 0 && (
                 <Link
                   href="/dashboard/admin/sellers"
                   className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold underline-offset-2 hover:underline"
                 >
-                  {stats.pendingSellers} pending sellers
+                  {pendingApplications} pending seller{" "}
+                  {pendingApplications === 1 ? "application" : "applications"}
                 </Link>
               )}
-              {stats.pendingRefunds > 0 && (
+              {pendingRefunds > 0 && (
                 <Link
                   href="/dashboard/admin/orders"
                   className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold underline-offset-2 hover:underline"
                 >
-                  {stats.pendingRefunds} refund requests
+                  {pendingRefunds} refund requests
                 </Link>
               )}
             </div>

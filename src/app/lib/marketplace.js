@@ -89,6 +89,65 @@ export async function getPublicListings(query = "") {
   return Array.isArray(data) ? data : [];
 }
 
+// GET /listings/search — backend-driven advanced search with filters,
+// sorting and pagination. Returns items + pagination + facets.
+export async function getPublicListingsSearch(query = "") {
+  const suffix = query ? `?${query}` : "";
+  const res = await fetch(`${SERVER_URL}/listings/search${suffix}`, {
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+  });
+
+  const data = await readJson(res);
+
+  if (!res.ok) {
+    throw new Error(data?.message || "Failed to load listings.");
+  }
+
+  const items = Array.isArray(data?.items) ? data.items : [];
+  const total = Number(data?.pagination?.total) || items.length;
+  const limit = Number(data?.pagination?.limit) || 12;
+  const page = Number(data?.pagination?.page) || 1;
+  const totalPages =
+    Number(data?.pagination?.totalPages) || Math.ceil(total / limit);
+
+  return {
+    items,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNextPage:
+        typeof data?.pagination?.hasNextPage === "boolean"
+          ? data.pagination.hasNextPage
+          : page < totalPages,
+      hasPrevPage:
+        typeof data?.pagination?.hasPrevPage === "boolean"
+          ? data.pagination.hasPrevPage
+          : page > 1 && total > 0,
+    },
+    filters: data?.filters || {},
+    facets: {
+      categories: Array.isArray(data?.facets?.categories)
+        ? data.facets.categories
+        : [],
+      locations: Array.isArray(data?.facets?.locations)
+        ? data.facets.locations
+        : [],
+      categoryCounts: Array.isArray(data?.facets?.categoryCounts)
+        ? data.facets.categoryCounts
+        : [],
+      locationCounts: Array.isArray(data?.facets?.locationCounts)
+        ? data.facets.locationCounts
+        : [],
+      conditions: Array.isArray(data?.facets?.conditions)
+        ? data.facets.conditions
+        : [],
+    },
+  };
+}
+
 // GET /listings/:id — the API only returns approved listings to the public.
 export async function getPublicListing(id) {
   const res = await fetch(
