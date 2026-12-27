@@ -306,7 +306,7 @@ const ManageUsersPage = () => {
       {error && <ErrorBanner message={error} onRetry={reload} />}
 
       {/* FILTERS */}
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center">
+      <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
         <SearchField
           value={search}
           onChange={setSearch}
@@ -357,16 +357,16 @@ const ManageUsersPage = () => {
       ) : users.length > 0 ? (
         <div className={tableCardClass}>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1100px] text-left text-sm">
+            <table className="w-full min-w-[980px] text-left text-sm">
               <thead className="border-b border-[#E3DCD0] bg-[#F7F4EE] text-[11px] uppercase tracking-wide text-[#5C6B65]">
                 <tr>
-                  <th className="px-5 py-4 font-bold">User</th>
-                  <th className="px-5 py-4 font-bold">Role</th>
-                  <th className="px-5 py-4 font-bold">Seller status</th>
-                  <th className="px-5 py-4 font-bold">Plan</th>
-                  <th className="px-5 py-4 font-bold">Account</th>
-                  <th className="px-5 py-4 font-bold">Joined</th>
-                  <th className="px-5 py-4 text-right font-bold">Actions</th>
+                  <th className="px-3 py-2.5 font-bold">User</th>
+                  <th className="px-3 py-2.5 font-bold">Role</th>
+                  <th className="px-3 py-2.5 font-bold">Seller status</th>
+                  <th className="px-3 py-2.5 font-bold">Plan</th>
+                  <th className="px-3 py-2.5 font-bold">Account</th>
+                  <th className="px-3 py-2.5 font-bold">Joined</th>
+                  <th className="px-3 py-2.5 text-right font-bold">Actions</th>
                 </tr>
               </thead>
 
@@ -380,8 +380,8 @@ const ManageUsersPage = () => {
                   return (
                     <tr key={row.id} className="align-top">
                       {/* USER */}
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-3">
+                      <td className="px-3 py-2.5">
+                        <div className="flex items-center gap-2.5">
                           {row.image ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -413,7 +413,7 @@ const ManageUsersPage = () => {
                       </td>
 
                       {/* ROLE */}
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-2.5">
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ring-1 ${
                             ROLE_STYLES[canonicalRole] || ROLE_STYLES.user
@@ -425,7 +425,7 @@ const ManageUsersPage = () => {
                       </td>
 
                       {/* SELLER STATUS */}
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-2.5">
                         {canonicalRole === "seller" && rowSellerStatus ? (
                           <div className="flex flex-col items-start gap-1.5">
                             <span
@@ -457,7 +457,7 @@ const ManageUsersPage = () => {
                       </td>
 
                       {/* PLAN */}
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-2.5">
                         <span
                           className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
                             row.premium
@@ -470,7 +470,7 @@ const ManageUsersPage = () => {
                       </td>
 
                       {/* ACCOUNT STATUS */}
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-2.5">
                         {row.banned ? (
                           <div>
                             <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 ring-1 ring-rose-100">
@@ -494,12 +494,12 @@ const ManageUsersPage = () => {
                       </td>
 
                       {/* JOINED */}
-                      <td className="whitespace-nowrap px-5 py-4 text-[#5C6B65]">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-[#5C6B65]">
                         {formatDate(row.createdAt)}
                       </td>
 
                       {/* ACTIONS */}
-                      <td className="px-5 py-4">
+                      <td className="px-3 py-2.5">
                         <div className="flex flex-wrap items-center justify-end gap-1.5">
                           <button
                             type="button"
